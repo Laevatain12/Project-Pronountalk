@@ -1,7 +1,7 @@
 // ===== PronounTalk: login -> biodata -> dashboard (tes, skor, modul, pasangan, teman, chat) =====
 // Data akun, hasil, pertemanan, dan pesan disimpan di Google Sheet lewat Apps Script.
 
-const API = 'https://script.google.com/macros/s/AKfycbwVrViS20z02_tCijo7u_M7TwY4I9ZLiM18yqifb7NTaXPGB0NEs6uZHYRNMMiFS5nxUw/exec';
+const API = 'https://script.google.com/macros/s/AKfycbxxdLB8h8wTEuRuwPoPSG1tczdICQznYjTEThFA_U6pU2jAtLvBLKzG-cxg4vBhsJ_gWg/exec';
 
 // ----- Teks antarmuka (Indonesia & English) -----
 const S = {
@@ -92,7 +92,26 @@ const S = {
     yearsUnit: 'tahun', school: 'Sekolah / kampus', age: 'Umur', levelLbl: 'Level',
     userSub: 'Pengguna PronounTalk', levelWord: 'level',
     selisihLabel: 'poin',
-    lvlSame: 'Skor sama'
+    lvlSame: 'Skor sama',
+    stageLocked: '🔒 Terkunci',
+    stageOpen: 'Terbuka',
+    unlockNeed: 'Capai minimal A2 di {prev} untuk membuka {stage}.',
+    soonSoal: 'Segera hadir',
+    unlockedNow: '{stage} terbuka! 🔓',
+    modulStageTitle: 'Modul {stage}',
+    modulNeedTest: 'Selesaikan tes {stage} untuk melihat rekomendasi modul.',
+    levelsTitle: 'Level per tingkat',
+    lblRole: 'Daftar sebagai', roleMurid: 'Murid', roleInstruktur: 'Instruktur',
+    roleHint: 'Instruktur wajib mengirim sertifikat untuk diverifikasi.',
+    tabInstruktur: 'Instruktur', panelInstruktur: 'Dashboard Instruktur',
+    certHint: 'Unggah sertifikat mengajar (PDF, PNG, atau JPG, maksimal 2 MB). Akun akan aktif setelah diverifikasi.',
+    certFile: 'File sertifikat', certSend: 'Kirim sertifikat',
+    certNeed: 'Pilih file sertifikat dulu', certTooBig: 'File maksimal 2 MB', certType: 'Format harus PDF, PNG, atau JPG',
+    certSent: 'Sertifikat terkirim. Menunggu verifikasi.', certWaiting: 'Sertifikat sedang diverifikasi',
+    certRejected: 'Sertifikat sebelumnya ditolak. Silakan kirim ulang.',
+    certApproved: 'Akun instruktur aktif',
+    instrSoon: 'Daftar murid, pembuatan soal, dan chat group untuk instruktur segera hadir.',
+    instrFail: 'Gagal mengirim sertifikat. Coba lagi.'
   },
   en: {
     brandSub: 'Pronoun practice, one step at a time',
@@ -181,7 +200,26 @@ const S = {
     yearsUnit: 'years', school: 'School / campus', age: 'Age', levelLbl: 'Level',
     userSub: 'PronounTalk user', levelWord: 'level',
     selisihLabel: 'points',
-    lvlSame: 'Same score'
+    lvlSame: 'Same score',
+    stageLocked: '🔒 Locked',
+    stageOpen: 'Open',
+    unlockNeed: 'Reach at least A2 in {prev} to unlock {stage}.',
+    soonSoal: 'Coming soon',
+    unlockedNow: '{stage} unlocked! 🔓',
+    modulStageTitle: '{stage} modules',
+    modulNeedTest: 'Finish the {stage} test to see module recommendations.',
+    levelsTitle: 'Levels by stage',
+    lblRole: 'Sign up as', roleMurid: 'Student', roleInstruktur: 'Instructor',
+    roleHint: 'Instructors must submit a certificate for verification.',
+    tabInstruktur: 'Instructor', panelInstruktur: 'Instructor Dashboard',
+    certHint: 'Upload your teaching certificate (PDF, PNG, or JPG, max 2 MB). Your account activates after verification.',
+    certFile: 'Certificate file', certSend: 'Submit certificate',
+    certNeed: 'Choose a certificate file first', certTooBig: 'File must be 2 MB or less', certType: 'Format must be PDF, PNG, or JPG',
+    certSent: 'Certificate submitted. Waiting for verification.', certWaiting: 'Certificate is being verified',
+    certRejected: 'Your previous certificate was rejected. Please submit again.',
+    certApproved: 'Instructor account active',
+    instrSoon: 'Student list, question creation, and instructor group chat are coming soon.',
+    instrFail: 'Could not submit the certificate. Try again.'
   }
 };
 
@@ -209,6 +247,18 @@ const MODUL = {
   tata_bahasa: { nama: { id: 'Modul Tata Bahasa Dasar', en: 'Basic Grammar Module' }, desc: { id: 'Pronoun objek, possessive, dan present simple', en: 'Object pronouns, possessives, and present simple' } }
 };
 const KEYS = Object.keys(BAGIAN);
+
+// Tingkat: Basic -> Intermediate -> Expert. Nilai Basic minimal A2 membuka Intermediate, dst.
+const STAGES = [
+  { key: 'basic',        nama: { id: 'Basic', en: 'Basic' } },
+  { key: 'intermediate', nama: { id: 'Intermediate', en: 'Intermediate' } },
+  { key: 'expert',       nama: { id: 'Expert', en: 'Expert' } }
+];
+const STAGE_KEYS = STAGES.map(x => x.key);
+// Kunci hasil: Basic memakai nama bagian biasa, tingkat lain memakai "tingkat|bagian"
+const hk = (st, k) => st === 'basic' ? k : st + '|' + k;
+const namaStage = st => pick(STAGES.find(x => x.key === st).nama);
+const prevStage = st => STAGE_KEYS[STAGE_KEYS.indexOf(st) - 1];
 const MEET = 'https://meet.google.com/new';
 const ZOOM = 'https://zoom.us/start/videomeeting';
 const BATAS_MODUL = 70;
@@ -231,6 +281,7 @@ let currentTab = 'biodata';
 let quiz = null;        // { bagian, items, i, skor, locked, last }
 let chatWith = null;
 let chatTimer = null;
+let profil = null;      // { role, status, nama_file } dari server
 
 // ----- Penyimpanan lokal (token dan id sesi saja) -----
 function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
@@ -276,9 +327,14 @@ async function loadAll() {
   });
   results.forEach(r => {
     const u = db[r.id];
-    if (!u || !BAGIAN[r.bagian]) return;
-    if (u.hasil[r.bagian]) u.sebelum[r.bagian] = u.hasil[r.bagian];
-    u.hasil[r.bagian] = { skor: Number(r.skor), total: Number(r.total) };
+    if (!u) return;
+    const parts = String(r.bagian).split('|');
+    const st = parts.length === 2 ? parts[0] : 'basic';
+    const kk = parts[parts.length - 1];
+    if (!STAGE_KEYS.includes(st) || !BAGIAN[kk]) return;
+    const key = hk(st, kk);
+    if (u.hasil[key]) u.sebelum[key] = u.hasil[key];
+    u.hasil[key] = { skor: Number(r.skor), total: Number(r.total) };
   });
 }
 async function loadFriends() {
@@ -287,11 +343,20 @@ async function loadFriends() {
   friendList = r.friends;
 }
 
+async function loadProfil() {
+  try {
+    const r = await apiPost('profil');
+    profil = r.ok ? r : null;
+  } catch (err) { profil = null; }
+}
+
 // ----- Hitungan skor -----
 function pct(h) { return h.total ? Math.round(h.skor / h.total * 100) : 0; }
-function totalPct(u) {
-  const sk = KEYS.reduce((a, k) => a + u.hasil[k].skor, 0);
-  const t = KEYS.reduce((a, k) => a + u.hasil[k].total, 0);
+function totalPct(u) { return stageTotalPct(u, 'basic'); }
+function stageDone(u, st) { return KEYS.every(k => u.hasil[hk(st, k)]); }
+function stageTotalPct(u, st) {
+  const sk = KEYS.reduce((a, k) => a + u.hasil[hk(st, k)].skor, 0);
+  const t = KEYS.reduce((a, k) => a + u.hasil[hk(st, k)].total, 0);
   return t ? Math.round(sk / t * 100) : 0;
 }
 // Batas nilai total (%) untuk tiap level, dari tertinggi ke terendah
@@ -303,10 +368,21 @@ const LEVELS = [
   { min: 40, kode: 'C1', nama: 'Elementary' },
   { min: 0,  kode: 'C2', nama: 'Beginner' }
 ];
-function levelInfo(u) { const p = totalPct(u); return LEVELS.find(l => p >= l.min); }
-function levelOf(u) { const l = levelInfo(u); return l.kode + ' · ' + l.nama; }
-function levelHtml(u) { const l = levelInfo(u); return `${l.kode}<span class="lvl-name">${l.nama}</span>`; }
-const sudahSemua = u => KEYS.every(k => u.hasil && u.hasil[k]);
+function levelInfo(u, st = 'basic') { const p = stageTotalPct(u, st); return LEVELS.find(l => p >= l.min); }
+function levelOf(u, st = 'basic') { const l = levelInfo(u, st); return l.kode + ' · ' + l.nama; }
+function levelHtml(u, st = 'basic') { const l = levelInfo(u, st); return `${l.kode}<span class="lvl-name">${l.nama}</span>`; }
+// Tingkat berikutnya terbuka jika tingkat sebelumnya selesai dengan level A1 atau A2
+function isUnlocked(u, st) {
+  if (st === 'basic') return true;
+  const prev = prevStage(st);
+  return stageDone(u, prev) && LEVELS.indexOf(levelInfo(u, prev)) <= 1;
+}
+function modulCard(k) {
+  return `<div class="modul-card" data-k="${k}">
+    <div><strong>${pick(MODUL[k].nama)}</strong><p class="note">${pick(MODUL[k].desc)}</p></div>
+    <button class="btn ghost small" disabled>${T('modulSoon')}</button></div>`;
+}
+const sudahSemua = u => stageDone(u, 'basic');
 const adaHasil = u => KEYS.some(k => u.hasil && u.hasil[k]);
 function jarakSkor(a, b) {
   return KEYS.reduce((s, k) => s + Math.abs(pct(a.hasil[k]) - pct(b.hasil[k])), 0);
@@ -404,12 +480,14 @@ function showTab(name) {
   if (name === 'skor') renderSkor(u);
   if (name === 'soal') renderSoal(u);
   if (name === 'teman') renderTeman();
+  if (name === 'instruktur') renderInstruktur();
 }
 
 // Alur: login -> biodata -> dashboard
 function route() {
   const u = currentUser();
   $('#logoutBtn').classList.toggle('hidden', !u);
+  $('#tabInstruktur').classList.toggle('hidden', !(profil && profil.role === 'instruktur'));
   if (!u) return showScreen('authScreen');
   if (!u.bio) return openBioForm(u);
   showScreen('dashScreen');
@@ -436,6 +514,7 @@ $('#loginForm').onsubmit = async e => {
     if (!res.id || !res.token) { $('#authMsg').textContent = T('noSession'); return; }
     setAuth(res.token, res.id);
     await loadAll();
+    await loadProfil();
     toast(T('welcomeBack'), 'ok');
     route();
   } catch (err) {
@@ -449,11 +528,12 @@ $('#registerForm').onsubmit = async e => {
   $('#authMsg').textContent = '';
   setBusy(e.target, true);
   try {
-    const res = await apiPost('register', { email: String(f.get('email')).trim(), password: String(f.get('password')) });
+    const res = await apiPost('register', { email: String(f.get('email')).trim(), password: String(f.get('password')), role: String(f.get('role') || 'murid') });
     if (!res.ok) { $('#authMsg').textContent = res.error || T('registerFail'); return; }
     if (!res.id || !res.token) { $('#authMsg').textContent = T('noSession'); return; }
     setAuth(res.token, res.id);
     await loadAll();
+    await loadProfil();
     toast(T('accountCreated'), 'ok');
     route();
   } catch (err) {
@@ -512,26 +592,44 @@ function renderSoal(u) {
     $('#soalContent').innerHTML = `<div class="empty"><div class="big">⚠️</div><p>${T('soalEmpty')}</p></div>`;
     return;
   }
-  const cards = KEYS.map((k, i) => {
-    const h = u.hasil[k];
-    const status = h ? `<span class="chip ${pct(h) >= 70 ? 'ok' : 'bad'}">${h.skor}/${h.total}</span>` : `<span class="chip">${T('notDone')}</span>`;
-    return `<div class="bagian-card" data-k="${k}" style="--d:${i * 0.08}s">
-      <div class="b-ikon">${BAGIAN[k].ikon}</div>
-      <h3 style="margin-top:12px">${namaBagian(k)}</h3>
-      <p class="note">${pick(BAGIAN[k].desc)}</p>
-      <div class="b-foot">${status}<button class="btn primary small" data-start="${k}">${h ? T('btnRetry') : T('btnStart')}</button></div>
-    </div>`;
+  const sections = STAGES.map(({ key: st }) => {
+    const unlocked = isUnlocked(u, st);
+    const badge = stageDone(u, st)
+      ? `<span class="chip ok">${levelOf(u, st)}</span>`
+      : `<span class="chip">${unlocked ? T('stageOpen') : T('stageLocked')}</span>`;
+    const head = `<div class="row-between stage-head"><h3>${namaStage(st)}</h3>${badge}</div>`;
+    if (!unlocked) {
+      return `<div class="stage locked">${head}<p class="note">${T('unlockNeed', { prev: namaStage(prevStage(st)), stage: namaStage(st) })}</p></div>`;
+    }
+    const cards = KEYS.map((k, i) => {
+      const h = u.hasil[hk(st, k)];
+      const ada = questions.some(q => (q.level || 'basic') === st && q.bagian === k);
+      const status = h ? `<span class="chip ${pct(h) >= 70 ? 'ok' : 'bad'}">${h.skor}/${h.total}</span>` : `<span class="chip">${T('notDone')}</span>`;
+      const btn = ada
+        ? `<button class="btn primary small" data-stage="${st}" data-start="${k}">${h ? T('btnRetry') : T('btnStart')}</button>`
+        : `<span class="chip">${T('soonSoal')}</span>`;
+      return `<div class="bagian-card" data-k="${k}" style="--d:${i * 0.08}s">
+        <div class="b-ikon">${BAGIAN[k].ikon}</div>
+        <h3 style="margin-top:12px">${namaBagian(k)}</h3>
+        <p class="note">${pick(BAGIAN[k].desc)}</p>
+        <div class="b-foot">${status}${btn}</div>
+      </div>`;
+    }).join('');
+    return `<div class="stage">${head}<div class="bagian-grid">${cards}</div></div>`;
   }).join('');
-  $('#soalContent').innerHTML = `
-    <p class="lead">${T('soalIntro')}</p>
-    <div class="bagian-grid">${cards}</div>`;
+  $('#soalContent').innerHTML = `<p class="lead">${T('soalIntro')}</p>${sections}`;
 }
 
 // ----- 3b. Kuis satu bagian -----
-function startQuiz(k) {
-  const items = questions.filter(q => q.bagian === k);
+function startQuiz(st, k) {
+  const u = currentUser();
+  if (!u || !isUnlocked(u, st)) {
+    toast(T('unlockNeed', { prev: namaStage(prevStage(st)), stage: namaStage(st) }), 'bad');
+    return;
+  }
+  const items = questions.filter(q => (q.level || 'basic') === st && q.bagian === k);
   if (!items.length) { toast(T('soalNone'), 'bad'); return; }
-  quiz = { bagian: k, items, i: 0, skor: 0, locked: false, last: -1 };
+  quiz = { stage: st, bagian: k, items, i: 0, skor: 0, locked: false, last: -1 };
   drawQuiz();
 }
 
@@ -606,26 +704,32 @@ function nextQ() {
 
 async function finishQuiz() {
   const u = currentUser();
-  const k = quiz.bagian, total = quiz.items.length, skor = quiz.skor;
+  const st = quiz.stage, k = quiz.bagian, total = quiz.items.length, skor = quiz.skor;
+  const key = hk(st, k);
   quiz = null;
   try {
-    const res = await apiPost('result', { bagian: k, skor, total });
+    const res = await apiPost('result', { bagian: key, skor, total });
     if (!res.ok) throw new Error(res.error);
   } catch (err) {
     toast(T('savedFail'), 'bad');
   }
-  if (u.hasil[k]) u.sebelum[k] = u.hasil[k];
-  u.hasil[k] = { skor, total };
-  renderHasil(k, skor, total);
+  if (u.hasil[key]) u.sebelum[key] = u.hasil[key];
+  u.hasil[key] = { skor, total };
+  renderHasil(st, k, skor, total);
   if (skor / total >= 0.7) confetti();
   toast(T('partDone', { bagian: namaBagian(k), skor, total }), 'ok');
+  const idx = STAGE_KEYS.indexOf(st);
+  if (stageDone(u, st) && idx < STAGE_KEYS.length - 1) {
+    const next = STAGE_KEYS[idx + 1];
+    if (isUnlocked(u, next)) toast(T('unlockedNow', { stage: namaStage(next) }), 'ok');
+  }
 }
 
-function renderHasil(k, skor, total) {
+function renderHasil(st, k, skor, total) {
   const p = Math.round(skor / total * 100);
   const u = currentUser();
-  const lvlBox = u && sudahSemua(u)
-    ? `<div class="level-box"><p class="eyebrow">${T('levelNow')}</p><div class="level">${levelHtml(u)}</div></div>`
+  const lvlBox = u && stageDone(u, st)
+    ? `<div class="level-box"><p class="eyebrow">${namaStage(st)} · ${T('levelNow')}</p><div class="level">${levelHtml(u, st)}</div></div>`
     : '';
   const msg = p >= 80 ? T('resHigh') : p >= 50 ? T('resMid') : T('resLow');
   $('#soalContent').innerHTML = `
@@ -636,7 +740,7 @@ function renderHasil(k, skor, total) {
       ${lvlBox}
       <div class="result-actions">
         <button class="btn primary" data-go="skor">${T('resView')}</button>
-        <button class="btn ghost" data-again="${k}">${T('btnRetry')}</button>
+        <button class="btn ghost" data-again="${k}" data-stage="${st}">${T('btnRetry')}</button>
         <button class="btn ghost" data-go="soal">${T('resOther')}</button>
       </div>
     </div>`;
@@ -659,6 +763,7 @@ function renderSkor(u) {
     return;
   }
 
+  const sudah = sudahSemua(u);
   const rincian = KEYS.map(k => {
     const h = u.hasil[k];
     if (!h) return `<div class="skor-row" data-k="${k}">
@@ -677,24 +782,9 @@ function renderSkor(u) {
       </div>`;
   }).join('');
 
-  if (!sudahSemua(u)) {
-    box.innerHTML = `<div class="stack">${rincian}</div>
-      <p class="lead" style="margin-top:14px">${T('completeAll')}</p>
-      <button class="btn ghost" data-go="soal" style="margin-top:8px">${T('continueTest')}</button>`;
-    animateBars(box);
-    return;
-  }
-
-  const tp = totalPct(u);
-  const terlemah = KEYS.slice().sort((a, b) => pct(u.hasil[a]) - pct(u.hasil[b]))[0];
-  const perlu = KEYS.filter(k => pct(u.hasil[k]) < BATAS_MODUL);
-  const modul = perlu.length
-    ? perlu.map(k => `<div class="modul-card" data-k="${k}">
-        <div><strong>${pick(MODUL[k].nama)}</strong><p class="note">${pick(MODUL[k].desc)}</p></div>
-        <button class="btn ghost small" disabled>${T('modulSoon')}</button></div>`).join('')
-    : `<p class="note">${T('modulAllGood')}</p>`;
-
-  box.innerHTML = `
+  const tp = stageTotalPct(u, 'basic');
+  const terlemah = KEYS.slice().sort((a, b) => pct(u.hasil[a] || { skor: 0, total: 1 }) - pct(u.hasil[b] || { skor: 0, total: 1 }))[0];
+  const hero = sudah ? `
     <div class="hero-score">
       <div class="ring-wrap">${ringSvg()}<div class="ring-text"><span data-to="${tp}">0</span><span>%</span></div></div>
       <div>
@@ -702,17 +792,40 @@ function renderSkor(u) {
         <div class="level">${levelHtml(u)}</div>
         <p>${T('weakest', { bagian: namaBagian(terlemah) })}</p>
       </div>
-    </div>
+    </div>` : '';
+
+  const overview = STAGES.map(({ key: st }) => {
+    let val;
+    if (stageDone(u, st)) val = `<strong>${levelHtml(u, st)}</strong>`;
+    else val = `<span class="note">${isUnlocked(u, st) ? T('levelNotYet') : T('stageLocked')}</span>`;
+    return `<div class="skor-row"><div class="grow"><strong>${namaStage(st)}</strong></div>${val}</div>`;
+  }).join('');
+
+  const modulSection = STAGES.filter(({ key: st }) => isUnlocked(u, st)).map(({ key: st }) => {
+    let inner;
+    if (!stageDone(u, st)) inner = `<p class="note">${T('modulNeedTest', { stage: namaStage(st) })}</p>`;
+    else {
+      const perlu = KEYS.filter(k => pct(u.hasil[hk(st, k)]) < BATAS_MODUL);
+      inner = perlu.length ? perlu.map(k => modulCard(k)).join('') : `<p class="note">${T('modulAllGood')}</p>`;
+    }
+    return `<h3 class="section-title">${T('modulStageTitle', { stage: namaStage(st) })}</h3><div class="stack">${inner}</div>`;
+  }).join('');
+
+  box.innerHTML = `
+    ${hero}
     <div class="stack">${rincian}</div>
-    <h3 class="section-title">${T('modulTitle')}</h3>
-    <div class="stack">${modul}</div>
+    ${sudah ? '' : `<p class="lead" style="margin-top:14px">${T('completeAll')}</p>
+      <button class="btn ghost" data-go="soal" style="margin-top:8px">${T('continueTest')}</button>`}
+    <h3 class="section-title">${T('levelsTitle')}</h3>
+    <div class="stack">${overview}</div>
+    ${modulSection}
+    ${sudah ? `
     <h3 class="section-title">${T('pairTitle')}</h3>
     <p class="note">${T('pairNote')}</p>
     <button class="btn primary" id="cariPasangan" style="margin-top:8px">${T('btnFindPartner')}</button>
-    <div id="pasanganBox"></div>`;
+    <div id="pasanganBox"></div>` : ''}`;
 
-  animateRing(box, tp);
-  runCounts(box);
+  if (sudah) { animateRing(box, tp); runCounts(box); }
   animateBars(box);
 }
 
@@ -889,8 +1002,8 @@ document.addEventListener('click', e => {
   const th = t.closest('[data-set-theme]'); if (th) return setTheme(th.dataset.setTheme);
   const tab = t.closest('.tab');            if (tab) return showTab(tab.dataset.tab);
   const go = t.closest('[data-go]');        if (go) return showTab(go.dataset.go);
-  const st = t.closest('[data-start]');     if (st) return startQuiz(st.dataset.start);
-  const again = t.closest('[data-again]');  if (again) return startQuiz(again.dataset.again);
+  const st = t.closest('[data-start]');     if (st) return startQuiz(st.dataset.stage, st.dataset.start);
+  const again = t.closest('[data-again]');  if (again) return startQuiz(again.dataset.stage, again.dataset.again);
   if (t.closest('#quitQuiz')) { quiz = null; return renderSoal(currentUser()); }
   if (t.closest('#qnext')) return nextQ();
   const opt = t.closest('.opt');            if (opt && quiz) return answer(Number(opt.dataset.idx));
@@ -906,7 +1019,7 @@ document.addEventListener('click', e => {
   if (t.closest('#editBioBtn')) return openBioForm(currentUser());
   if (t.closest('#bioCancel')) return route();
   if (t.closest('#logoutBtn')) {
-    clearAuth(); db = {}; friendList = []; quiz = null; chatWith = null; clearInterval(chatTimer);
+    clearAuth(); db = {}; friendList = []; profil = null; quiz = null; chatWith = null; clearInterval(chatTimer);
     route();
     toast(T('loggedOut'), 'info');
   }
@@ -932,6 +1045,56 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Enter' && quiz.locked && e.target.tagName !== 'BUTTON') nextQ();
 });
 
+// ----- Dashboard instruktur & sertifikat -----
+function renderInstruktur() {
+  const box = $('#instrContent');
+  if (!profil || profil.role !== 'instruktur') { box.innerHTML = ''; return; }
+  const st = profil.status;
+  if (st === 'disetujui') {
+    box.innerHTML = `<div class="empty"><div class="big">✅</div><h3>${T('certApproved')}</h3><p class="note">${T('instrSoon')}</p></div>`;
+    return;
+  }
+  if (st === 'menunggu') {
+    box.innerHTML = `<div class="empty"><div class="big">⏳</div><h3>${T('certWaiting')}</h3><p class="note">${esc(profil.nama_file || '')}</p></div>`;
+    return;
+  }
+  const ditolak = st === 'ditolak' ? `<p class="chip bad">${T('certRejected')}</p>` : '';
+  box.innerHTML = `${ditolak}
+    <form id="certForm" class="form">
+      <p class="note">${T('certHint')}</p>
+      <div class="field">
+        <label>${T('certFile')}</label>
+        <input type="file" id="certFile" accept="application/pdf,image/png,image/jpeg" required>
+      </div>
+      <button class="btn primary full" type="submit">${T('certSend')}</button>
+    </form>`;
+}
+
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'certForm') return;
+  e.preventDefault();
+  const file = $('#certFile').files[0];
+  if (!file) return toast(T('certNeed'), 'bad');
+  if (file.size > 2 * 1024 * 1024) return toast(T('certTooBig'), 'bad');
+  if (!['application/pdf', 'image/png', 'image/jpeg'].includes(file.type)) return toast(T('certType'), 'bad');
+  setBusy(e.target, true);
+  try {
+    const data = await new Promise((resolve, reject) => {
+      const rd = new FileReader();
+      rd.onload = () => resolve(String(rd.result).split(',')[1]);
+      rd.onerror = reject;
+      rd.readAsDataURL(file);
+    });
+    const r = await apiPost('sertifikat', { nama_file: file.name, mime: file.type, data });
+    if (!r.ok) return toast(r.error || T('instrFail'), 'bad');
+    toast(T('certSent'), 'ok');
+    await loadProfil();
+    renderInstruktur();
+  } catch (err) {
+    toast(T('instrFail'), 'bad');
+  } finally { setBusy(e.target, false); }
+});
+
 // ----- Mulai aplikasi -----
 async function init() {
   lang = load('pronountalk_lang') === 'en' ? 'en' : 'id';
@@ -954,6 +1117,7 @@ async function init() {
     try { await loadAll(); }
     catch (err) { toast(T('networkFail'), 'bad'); }
     if (!db[id]) clearAuth();
+    else await loadProfil();
   }
   route();
 }

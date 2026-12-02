@@ -399,3 +399,17 @@ input:focus { outline: none; border-color: var(--primary-2); box-shadow: 0 0 0 5
 
 /* ===== Nama level di samping kode ===== */
 .lvl-name { font-size: .4em; font-weight: 700; margin-left: 12px; opacity: .8; vertical-align: middle; }
+
+/* ===== Tingkat Basic / Intermediate / Expert ===== */
+.stage { margin-top: 26px; }
+.stage:first-of-type { margin-top: 0; }
+.stage-head { margin-bottom: 10px; }
+.stage-head h3 { margin: 0; }
+.stage.locked { opacity: .6; }
+
+/* ===== Pilihan peran saat daftar ===== */
+.role-pick { display: flex; gap: 10px; flex-wrap: wrap; }
+.role-opt { flex: 1 1 140px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line, rgba(0,0,0,.12)); cursor: pointer; font-weight: 600; }
+.role-opt input { accent-color: var(--primary); }
+.role-opt:has(input:checked) { border-color: var(--primary); background: var(--card); }
+.tab.hidden { display: none; }
