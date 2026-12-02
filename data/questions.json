@@ -3,27 +3,29 @@
     "bagian": "kosakata",
     "pertanyaan": "What is the opposite of BIG?",
     "pilihan": [
-      "Small",
-      "Tall",
       "Old",
-      "Long"
+      "Long",
+      "Tall",
+      "Small"
     ],
     "jawaban": "Small",
     "penjelasan": "Lawan kata 'big' (besar) adalah 'small' (kecil).",
-    "penjelasan_en": "The opposite of 'big' is 'small'."
+    "penjelasan_en": "The opposite of 'big' is 'small'.",
+    "level": "basic"
   },
   {
     "bagian": "kosakata",
     "pertanyaan": "What is the opposite of HOT?",
     "pilihan": [
       "Cold",
-      "Warm",
+      "Soft",
       "Wet",
-      "Soft"
+      "Warm"
     ],
     "jawaban": "Cold",
     "penjelasan": "Lawan kata 'hot' (panas) adalah 'cold' (dingin).",
-    "penjelasan_en": "The opposite of 'hot' is 'cold'."
+    "penjelasan_en": "The opposite of 'hot' is 'cold'.",
+    "level": "basic"
   },
   {
     "bagian": "kosakata",
@@ -36,163 +38,176 @@
     ],
     "jawaban": "Library",
     "penjelasan": "'Library' adalah perpustakaan, tempat meminjam buku.",
-    "penjelasan_en": "'Library' is where you borrow books."
+    "penjelasan_en": "'Library' is where you borrow books.",
+    "level": "basic"
   },
   {
     "bagian": "kosakata",
     "pertanyaan": "Where do you go when you are sick?",
     "pilihan": [
-      "Hospital",
-      "School",
+      "Stadium",
       "Bank",
-      "Stadium"
+      "Hospital",
+      "School"
     ],
     "jawaban": "Hospital",
     "penjelasan": "'Hospital' adalah rumah sakit, tempat berobat.",
-    "penjelasan_en": "'Hospital' is where you go for treatment when you are sick."
+    "penjelasan_en": "'Hospital' is where you go for treatment when you are sick.",
+    "level": "basic"
   },
   {
     "bagian": "kosakata",
     "pertanyaan": "What do you use to write?",
     "pilihan": [
-      "Pen",
-      "Spoon",
       "Shoe",
-      "Window"
+      "Window",
+      "Spoon",
+      "Pen"
     ],
     "jawaban": "Pen",
     "penjelasan": "'Pen' adalah pulpen, dipakai untuk menulis.",
-    "penjelasan_en": "'Pen' is used for writing."
+    "penjelasan_en": "'Pen' is used for writing.",
+    "level": "basic"
   },
   {
     "bagian": "kosakata",
     "pertanyaan": "Which one is a fruit?",
     "pilihan": [
-      "Apple",
-      "Chair",
       "Shirt",
+      "Chair",
+      "Apple",
       "Pencil"
     ],
     "jawaban": "Apple",
     "penjelasan": "'Apple' adalah apel, termasuk buah.",
-    "penjelasan_en": "'Apple' is a fruit."
+    "penjelasan_en": "'Apple' is a fruit.",
+    "level": "basic"
   },
   {
     "bagian": "kosakata",
     "pertanyaan": "What is the opposite of FAST?",
     "pilihan": [
-      "Slow",
+      "Near",
       "Quick",
-      "Happy",
-      "Near"
+      "Slow",
+      "Happy"
     ],
     "jawaban": "Slow",
     "penjelasan": "Lawan kata 'fast' (cepat) adalah 'slow' (lambat).",
-    "penjelasan_en": "The opposite of 'fast' is 'slow'."
+    "penjelasan_en": "The opposite of 'fast' is 'slow'.",
+    "level": "basic"
   },
   {
     "bagian": "kosakata",
     "pertanyaan": "A person who teaches at school is a ___.",
     "pilihan": [
       "Teacher",
+      "Cook",
       "Driver",
-      "Farmer",
-      "Cook"
+      "Farmer"
     ],
     "jawaban": "Teacher",
     "penjelasan": "'Teacher' adalah guru.",
-    "penjelasan_en": "'Teacher' means a person who teaches at school."
+    "penjelasan_en": "'Teacher' means a person who teaches at school.",
+    "level": "basic"
   },
   {
     "bagian": "kosakata",
     "pertanyaan": "We eat breakfast in the ___.",
     "pilihan": [
-      "Morning",
       "Night",
+      "Morning",
       "Midnight",
       "Evening"
     ],
     "jawaban": "Morning",
     "penjelasan": "Sarapan dilakukan di pagi hari, yaitu 'morning'.",
-    "penjelasan_en": "Breakfast is eaten in the morning."
+    "penjelasan_en": "Breakfast is eaten in the morning.",
+    "level": "basic"
   },
   {
     "bagian": "kosakata",
     "pertanyaan": "What do you drink when you are thirsty?",
     "pilihan": [
-      "Water",
+      "Bread",
       "Soap",
-      "Paper",
-      "Bread"
+      "Water",
+      "Paper"
     ],
     "jawaban": "Water",
     "penjelasan": "'Water' adalah air, yang diminum saat haus.",
-    "penjelasan_en": "'Water' is what you drink when you are thirsty."
+    "penjelasan_en": "'Water' is what you drink when you are thirsty.",
+    "level": "basic"
   },
   {
     "bagian": "kelas_kata",
     "pertanyaan": "Maria is my sister.\n___ is a student.",
     "pilihan": [
+      "They",
       "He",
       "She",
-      "It",
-      "They"
+      "It"
     ],
     "jawaban": "She",
     "penjelasan": "Maria adalah perempuan, jadi pakai 'she'. Ini pronoun subjek.",
-    "penjelasan_en": "'Maria' is a girl, so use 'she'. This is a subject pronoun."
+    "penjelasan_en": "'Maria' is a girl, so use 'she'. This is a subject pronoun.",
+    "level": "basic"
   },
   {
     "bagian": "kelas_kata",
     "pertanyaan": "Budi and I went to the library.\n___ studied together.",
     "pilihan": [
-      "I",
+      "He",
       "We",
-      "They",
-      "He"
+      "I",
+      "They"
     ],
     "jawaban": "We",
     "penjelasan": "'We' mewakili kamu dan Budi. Ini pronoun subjek.",
-    "penjelasan_en": "'We' stands for you and Budi. This is a subject pronoun."
+    "penjelasan_en": "'We' stands for you and Budi. This is a subject pronoun.",
+    "level": "basic"
   },
   {
     "bagian": "kelas_kata",
     "pertanyaan": "This is my brother.\n___ is a doctor.",
     "pilihan": [
       "He",
+      "We",
       "She",
-      "It",
-      "We"
+      "It"
     ],
     "jawaban": "He",
     "penjelasan": "Brother adalah laki-laki, jadi pakai 'he'.",
-    "penjelasan_en": "'Brother' is male, so use 'he'."
+    "penjelasan_en": "'Brother' is male, so use 'he'.",
+    "level": "basic"
   },
   {
     "bagian": "kelas_kata",
     "pertanyaan": "My friends are at home.\n___ are watching TV.",
     "pilihan": [
-      "He",
-      "She",
+      "It",
       "They",
-      "It"
+      "She",
+      "He"
     ],
     "jawaban": "They",
     "penjelasan": "Friends itu jamak, jadi pakai 'they'.",
-    "penjelasan_en": "'Friends' is plural, so use 'they'."
+    "penjelasan_en": "'Friends' is plural, so use 'they'.",
+    "level": "basic"
   },
   {
     "bagian": "kelas_kata",
     "pertanyaan": "Which word is a noun (kata benda)?",
     "pilihan": [
-      "Run",
-      "Happy",
+      "Quickly",
       "Table",
-      "Quickly"
+      "Happy",
+      "Run"
     ],
     "jawaban": "Table",
     "penjelasan": "'Table' (meja) adalah benda, jadi termasuk kata benda.",
-    "penjelasan_en": "'Table' is a thing, so it is a noun."
+    "penjelasan_en": "'Table' is a thing, so it is a noun.",
+    "level": "basic"
   },
   {
     "bagian": "kelas_kata",
@@ -205,7 +220,8 @@
     ],
     "jawaban": "Eat",
     "penjelasan": "'Eat' (makan) adalah aksi, jadi termasuk kata kerja.",
-    "penjelasan_en": "'Eat' is an action, so it is a verb."
+    "penjelasan_en": "'Eat' is an action, so it is a verb.",
+    "level": "basic"
   },
   {
     "bagian": "kelas_kata",
@@ -218,59 +234,64 @@
     ],
     "jawaban": "Happy",
     "penjelasan": "'Happy' (senang) menjelaskan keadaan, jadi termasuk kata sifat.",
-    "penjelasan_en": "'Happy' describes a feeling, so it is an adjective."
+    "penjelasan_en": "'Happy' describes a feeling, so it is an adjective.",
+    "level": "basic"
   },
   {
     "bagian": "kelas_kata",
     "pertanyaan": "Which word is an adverb (kata keterangan cara)?",
     "pilihan": [
-      "Quickly",
       "Quick",
+      "Quicken",
       "Quickness",
-      "Quicken"
+      "Quickly"
     ],
     "jawaban": "Quickly",
     "penjelasan": "'Quickly' (dengan cepat) menjelaskan cara, jadi termasuk kata keterangan.",
-    "penjelasan_en": "'Quickly' describes how something is done, so it is an adverb."
+    "penjelasan_en": "'Quickly' describes how something is done, so it is an adverb.",
+    "level": "basic"
   },
   {
     "bagian": "kelas_kata",
     "pertanyaan": "Tom is my ___.",
     "pilihan": [
-      "Friend",
-      "Run",
+      "Quickly",
       "Blue",
-      "Quickly"
+      "Friend",
+      "Run"
     ],
     "jawaban": "Friend",
     "penjelasan": "'Friend' (teman) adalah kata benda, dan cocok setelah 'my'.",
-    "penjelasan_en": "'Friend' is a noun, and it fits after 'my'."
+    "penjelasan_en": "'Friend' is a noun, and it fits after 'my'.",
+    "level": "basic"
   },
   {
     "bagian": "kelas_kata",
     "pertanyaan": "Ani ___ a book every night.",
     "pilihan": [
+      "Table",
       "Reads",
       "Blue",
-      "Table",
       "Happy"
     ],
     "jawaban": "Reads",
     "penjelasan": "Kalimat ini membutuhkan kata kerja, yaitu 'reads' (membaca).",
-    "penjelasan_en": "The sentence needs a verb, and 'reads' is the right one."
+    "penjelasan_en": "The sentence needs a verb, and 'reads' is the right one.",
+    "level": "basic"
   },
   {
     "bagian": "tata_bahasa",
     "pertanyaan": "The phone is on the table.\nCan you pass ___ to me?",
     "pilihan": [
-      "it",
       "him",
       "her",
+      "it",
       "they"
     ],
     "jawaban": "it",
     "penjelasan": "'Phone' adalah benda, jadi pakai 'it' sebagai objek.",
-    "penjelasan_en": "'Phone' is a thing, so use 'it' as the object."
+    "penjelasan_en": "'Phone' is a thing, so use 'it' as the object.",
+    "level": "basic"
   },
   {
     "bagian": "tata_bahasa",
@@ -283,7 +304,8 @@
     ],
     "jawaban": "it",
     "penjelasan": "'Song' adalah benda tunggal, jadi pakai 'it' sebagai objek.",
-    "penjelasan_en": "'Song' is a single thing, so use 'it' as the object."
+    "penjelasan_en": "'Song' is a single thing, so use 'it' as the object.",
+    "level": "basic"
   },
   {
     "bagian": "tata_bahasa",
@@ -291,12 +313,13 @@
     "pilihan": [
       "she",
       "her",
-      "he",
-      "hers"
+      "hers",
+      "he"
     ],
     "jawaban": "her",
     "penjelasan": "Setelah kata kerja 'like', pakai bentuk objek: 'her'.",
-    "penjelasan_en": "After the verb 'like', use the object form: 'her'."
+    "penjelasan_en": "After the verb 'like', use the object form: 'her'.",
+    "level": "basic"
   },
   {
     "bagian": "tata_bahasa",
@@ -304,64 +327,69 @@
     "pilihan": [
       "it",
       "we",
-      "they",
-      "him"
+      "him",
+      "they"
     ],
     "jawaban": "it",
     "penjelasan": "'Book' adalah benda, jadi pakai 'it' sebagai objek.",
-    "penjelasan_en": "'Book' is a thing, so use 'it' as the object."
+    "penjelasan_en": "'Book' is a thing, so use 'it' as the object.",
+    "level": "basic"
   },
   {
     "bagian": "tata_bahasa",
     "pertanyaan": "This bag is ___.\nIt belongs to me.",
     "pilihan": [
+      "me",
       "mine",
       "my",
-      "me",
       "I"
     ],
     "jawaban": "mine",
     "penjelasan": "'Mine' berdiri sendiri sebagai kata kepemilikan, artinya 'punyaku'.",
-    "penjelasan_en": "'Mine' stands alone and means 'belongs to me'."
+    "penjelasan_en": "'Mine' stands alone and means 'belongs to me'.",
+    "level": "basic"
   },
   {
     "bagian": "tata_bahasa",
     "pertanyaan": "Those shoes are ___.\nThey are Dina's shoes.",
     "pilihan": [
+      "she's",
       "hers",
       "her",
-      "she",
-      "she's"
+      "she"
     ],
     "jawaban": "hers",
     "penjelasan": "'Hers' berarti 'punyanya' (perempuan) dan berdiri sendiri.",
-    "penjelasan_en": "'Hers' means 'belongs to her' and stands alone."
+    "penjelasan_en": "'Hers' means 'belongs to her' and stands alone.",
+    "level": "basic"
   },
   {
     "bagian": "tata_bahasa",
     "pertanyaan": "She ___ English every day.",
     "pilihan": [
-      "speaks",
-      "speak",
       "speaking",
-      "spoken"
+      "speak",
+      "spoken",
+      "speaks"
     ],
     "jawaban": "speaks",
     "penjelasan": "Subjek tunggal 'she' di present simple memakai 'speaks'.",
-    "penjelasan_en": "A singular subject 'she' in the present simple takes 'speaks'."
+    "penjelasan_en": "A singular subject 'she' in the present simple takes 'speaks'.",
+    "level": "basic"
   },
   {
     "bagian": "tata_bahasa",
     "pertanyaan": "They ___ to school by bus.",
     "pilihan": [
+      "going",
       "go",
       "goes",
-      "going",
       "gone"
     ],
     "jawaban": "go",
     "penjelasan": "Subjek jamak 'they' memakai bentuk dasar 'go'.",
-    "penjelasan_en": "A plural subject 'they' takes the base form 'go'."
+    "penjelasan_en": "A plural subject 'they' takes the base form 'go'.",
+    "level": "basic"
   },
   {
     "bagian": "tata_bahasa",
@@ -369,12 +397,13 @@
     "pilihan": [
       "a",
       "an",
-      "the",
-      "some"
+      "some",
+      "the"
     ],
     "jawaban": "a",
     "penjelasan": "'Doctor' diawali huruf konsonan, jadi pakai 'a'.",
-    "penjelasan_en": "'Doctor' starts with a consonant sound, so use 'a'."
+    "penjelasan_en": "'Doctor' starts with a consonant sound, so use 'a'.",
+    "level": "basic"
   },
   {
     "bagian": "tata_bahasa",
@@ -387,6 +416,847 @@
     ],
     "jawaban": "are",
     "penjelasan": "Karena 'two cats' jamak, pakai 'are'.",
-    "penjelasan_en": "'Two cats' is plural, so use 'are'."
+    "penjelasan_en": "'Two cats' is plural, so use 'are'.",
+    "level": "basic"
+  },
+  {
+    "bagian": "kosakata",
+    "level": "intermediate",
+    "pertanyaan": "What is the synonym of 'happy'?",
+    "pilihan": [
+      "Angry",
+      "Glad",
+      "Tired",
+      "Hungry"
+    ],
+    "jawaban": "Glad",
+    "penjelasan": "'Glad' berarti senang, sama artinya dengan 'happy'.",
+    "penjelasan_en": "'Glad' means happy, so it is a synonym of 'happy'."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "intermediate",
+    "pertanyaan": "What is the opposite of 'expensive'?",
+    "pilihan": [
+      "Cheap",
+      "Bright",
+      "Heavy",
+      "Narrow"
+    ],
+    "jawaban": "Cheap",
+    "penjelasan": "'Cheap' (murah) adalah lawan kata 'expensive' (mahal).",
+    "penjelasan_en": "'Cheap' is the opposite of 'expensive'."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "intermediate",
+    "pertanyaan": "Where can you buy medicine?",
+    "pilihan": [
+      "Museum",
+      "Stadium",
+      "Library",
+      "Pharmacy"
+    ],
+    "jawaban": "Pharmacy",
+    "penjelasan": "'Pharmacy' (apotek) adalah tempat membeli obat.",
+    "penjelasan_en": "A 'pharmacy' is where you buy medicine."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "intermediate",
+    "pertanyaan": "Which place shows old and valuable objects to the public?",
+    "pilihan": [
+      "Kitchen",
+      "Airport",
+      "Museum",
+      "Garage"
+    ],
+    "jawaban": "Museum",
+    "penjelasan": "'Museum' (museum) adalah tempat memamerkan benda bersejarah.",
+    "penjelasan_en": "A 'museum' is a place that displays old and valuable objects."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "intermediate",
+    "pertanyaan": "Which word means 'lapar'?",
+    "pilihan": [
+      "Sleepy",
+      "Thirsty",
+      "Hungry",
+      "Dizzy"
+    ],
+    "jawaban": "Hungry",
+    "penjelasan": "'Hungry' berarti lapar, sedangkan 'thirsty' berarti haus.",
+    "penjelasan_en": "'Hungry' means lapar (hungry), while 'thirsty' means haus."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "intermediate",
+    "pertanyaan": "The opposite of 'remember' is ___.",
+    "pilihan": [
+      "Learn",
+      "Forget",
+      "Repeat",
+      "Notice"
+    ],
+    "jawaban": "Forget",
+    "penjelasan": "'Forget' (lupa) adalah lawan kata 'remember' (ingat).",
+    "penjelasan_en": "'Forget' is the opposite of 'remember'."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "intermediate",
+    "pertanyaan": "A person who takes care of sick people is a ___.",
+    "pilihan": [
+      "Nurse",
+      "Farmer",
+      "Chef",
+      "Pilot"
+    ],
+    "jawaban": "Nurse",
+    "penjelasan": "'Nurse' (perawat) merawat orang yang sakit.",
+    "penjelasan_en": "A 'nurse' takes care of sick people."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "intermediate",
+    "pertanyaan": "What do you call the room where you sleep?",
+    "pilihan": [
+      "Classroom",
+      "Bedroom",
+      "Storeroom",
+      "Bathroom"
+    ],
+    "jawaban": "Bedroom",
+    "penjelasan": "'Bedroom' (kamar tidur) adalah tempat untuk tidur.",
+    "penjelasan_en": "A 'bedroom' is the room where you sleep."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "intermediate",
+    "pertanyaan": "Which word means 'terlambat'?",
+    "pilihan": [
+      "Quick",
+      "Early",
+      "Ready",
+      "Late"
+    ],
+    "jawaban": "Late",
+    "penjelasan": "'Late' berarti terlambat, lawan dari 'early' (lebih awal).",
+    "penjelasan_en": "'Late' means terlambat, the opposite of 'early'."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "intermediate",
+    "pertanyaan": "The opposite of 'strong' is ___.",
+    "pilihan": [
+      "Tall",
+      "Long",
+      "Heavy",
+      "Weak"
+    ],
+    "jawaban": "Weak",
+    "penjelasan": "'Weak' (lemah) adalah lawan kata 'strong' (kuat).",
+    "penjelasan_en": "'Weak' is the opposite of 'strong'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "intermediate",
+    "pertanyaan": "Which word is a noun?",
+    "pilihan": [
+      "Freeing",
+      "Free",
+      "Freedom",
+      "Freely"
+    ],
+    "jawaban": "Freedom",
+    "penjelasan": "'Freedom' (kebebasan) adalah kata benda. 'Freely' adalah adverb.",
+    "penjelasan_en": "'Freedom' is a noun. 'Freely' is an adverb."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "intermediate",
+    "pertanyaan": "Which word is an adverb?",
+    "pilihan": [
+      "Carefully",
+      "Careful",
+      "Caring",
+      "Care"
+    ],
+    "jawaban": "Carefully",
+    "penjelasan": "'Carefully' (dengan hati-hati) menjelaskan cara, jadi termasuk adverb.",
+    "penjelasan_en": "'Carefully' describes how something is done, so it is an adverb."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "intermediate",
+    "pertanyaan": "Which word is an adjective?",
+    "pilihan": [
+      "Beautify",
+      "Beautifully",
+      "Beautiful",
+      "Beauty"
+    ],
+    "jawaban": "Beautiful",
+    "penjelasan": "'Beautiful' (indah) menjelaskan benda, jadi termasuk adjective.",
+    "penjelasan_en": "'Beautiful' describes a thing, so it is an adjective."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "intermediate",
+    "pertanyaan": "Which word is a verb?",
+    "pilihan": [
+      "Decision",
+      "Decide",
+      "Decisive",
+      "Decidedly"
+    ],
+    "jawaban": "Decide",
+    "penjelasan": "'Decide' (memutuskan) adalah kata kerja.",
+    "penjelasan_en": "'Decide' is a verb meaning to make a choice."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "intermediate",
+    "pertanyaan": "She is a very ___ student.",
+    "pilihan": [
+      "Hardwork",
+      "Hardworking",
+      "Hardness",
+      "Hardly"
+    ],
+    "jawaban": "Hardworking",
+    "penjelasan": "Setelah 'a very' dan sebelum 'student' dibutuhkan adjective: 'hardworking' (rajin).",
+    "penjelasan_en": "After 'a very' and before a noun, we need an adjective: 'hardworking'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "intermediate",
+    "pertanyaan": "He drives ___.",
+    "pilihan": [
+      "Carefulness",
+      "Careful",
+      "Carefully",
+      "Care"
+    ],
+    "jawaban": "Carefully",
+    "penjelasan": "Kata yang menjelaskan kata kerja 'drives' harus adverb: 'carefully'.",
+    "penjelasan_en": "The word that describes the verb 'drives' must be an adverb: 'carefully'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "intermediate",
+    "pertanyaan": "The new book is ___ than the old one.",
+    "pilihan": [
+      "more new",
+      "new",
+      "newer",
+      "newest"
+    ],
+    "jawaban": "newer",
+    "penjelasan": "Untuk membandingkan dua benda dengan adjective pendek, pakai '-er': 'newer'.",
+    "penjelasan_en": "To compare two things with a short adjective, add '-er': 'newer'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "intermediate",
+    "pertanyaan": "My sister is ___ than me.",
+    "pilihan": [
+      "tall",
+      "taller",
+      "tallest",
+      "most tall"
+    ],
+    "jawaban": "taller",
+    "penjelasan": "Untuk perbandingan dua orang dengan adjective pendek, pakai '-er': 'taller'.",
+    "penjelasan_en": "To compare two people with a short adjective, use '-er': 'taller'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "intermediate",
+    "pertanyaan": "Which word is a noun for a person who sings?",
+    "pilihan": [
+      "Song",
+      "Singer",
+      "Sung",
+      "Sing"
+    ],
+    "jawaban": "Singer",
+    "penjelasan": "'Singer' (penyanyi) adalah kata benda untuk orang yang bernyanyi.",
+    "penjelasan_en": "'Singer' is a noun for a person who sings."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "intermediate",
+    "pertanyaan": "Which word is the plural form of 'child'?",
+    "pilihan": [
+      "Childish",
+      "Childhood",
+      "Childs",
+      "Children"
+    ],
+    "jawaban": "Children",
+    "penjelasan": "'Children' (anak-anak) adalah bentuk jamak dari 'child'.",
+    "penjelasan_en": "'Children' is the plural form of 'child'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "intermediate",
+    "pertanyaan": "Tom and Lisa are my friends. ___ often visit me.",
+    "pilihan": [
+      "It",
+      "She",
+      "He",
+      "They"
+    ],
+    "jawaban": "They",
+    "penjelasan": "Tom dan Lisa lebih dari satu orang, jadi pakai 'they'.",
+    "penjelasan_en": "Tom and Lisa are more than one person, so use 'they'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "intermediate",
+    "pertanyaan": "I lost my keys. Can you help me find ___?",
+    "pilihan": [
+      "him",
+      "it",
+      "her",
+      "them"
+    ],
+    "jawaban": "them",
+    "penjelasan": "'Keys' adalah jamak, jadi objeknya 'them'.",
+    "penjelasan_en": "'Keys' is plural, so the object pronoun is 'them'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "intermediate",
+    "pertanyaan": "This is my bag, not ___.",
+    "pilihan": [
+      "yours",
+      "your",
+      "yourself",
+      "you"
+    ],
+    "jawaban": "yours",
+    "penjelasan": "'Yours' (punyamu) berdiri sendiri sebagai kata kepemilikan.",
+    "penjelasan_en": "'Yours' is a possessive pronoun meaning 'belongs to you'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "intermediate",
+    "pertanyaan": "The children are playing. ___ are very happy.",
+    "pilihan": [
+      "He",
+      "They",
+      "It",
+      "Them"
+    ],
+    "jawaban": "They",
+    "penjelasan": "'The children' adalah jamak, jadi subjeknya 'they'.",
+    "penjelasan_en": "'The children' is plural, so the subject pronoun is 'they'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "intermediate",
+    "pertanyaan": "Ali is reading ___ book now.",
+    "pilihan": [
+      "he",
+      "his",
+      "him",
+      "himself"
+    ],
+    "jawaban": "his",
+    "penjelasan": "Di depan kata benda 'book', pakai kata kepemilikan 'his' (bukunya).",
+    "penjelasan_en": "Before a noun, use the possessive adjective 'his'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "intermediate",
+    "pertanyaan": "Lina lives alone. She cooks for ___.",
+    "pilihan": [
+      "she",
+      "herself",
+      "hers",
+      "her"
+    ],
+    "jawaban": "herself",
+    "penjelasan": "Karena Lina tinggal sendirian dan memasak untuk dirinya sendiri, pakai 'herself'.",
+    "penjelasan_en": "Since Lina lives alone and cooks for herself, use the reflexive pronoun 'herself'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "intermediate",
+    "pertanyaan": "We are going to the park. Do you want to come with ___?",
+    "pilihan": [
+      "us",
+      "we",
+      "our",
+      "ours"
+    ],
+    "jawaban": "us",
+    "penjelasan": "Setelah kata depan 'with', pakai bentuk objek: 'us'.",
+    "penjelasan_en": "After the preposition 'with', use the object form: 'us'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "intermediate",
+    "pertanyaan": "She ___ to work every day.",
+    "pilihan": [
+      "go",
+      "goes",
+      "going",
+      "gone"
+    ],
+    "jawaban": "goes",
+    "penjelasan": "Subjek tunggal 'she' di present simple memakai 'goes'.",
+    "penjelasan_en": "A singular subject 'she' in the present simple takes 'goes'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "intermediate",
+    "pertanyaan": "Right now, they ___ dinner.",
+    "pilihan": [
+      "having",
+      "have",
+      "had",
+      "are having"
+    ],
+    "jawaban": "are having",
+    "penjelasan": "'Right now' menunjukkan present continuous: 'are' + verb-ing.",
+    "penjelasan_en": "'Right now' signals the present continuous: 'are' + verb-ing."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "intermediate",
+    "pertanyaan": "The dog is hungry. Please feed ___.",
+    "pilihan": [
+      "he",
+      "she",
+      "they",
+      "it"
+    ],
+    "jawaban": "it",
+    "penjelasan": "'Dog' adalah hewan yang dibicarakan sebagai benda, jadi pakai 'it'.",
+    "penjelasan_en": "'Dog' is an animal referred to as 'it' here."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "expert",
+    "pertanyaan": "He made a ___ decision after thinking carefully.",
+    "pilihan": [
+      "wisely",
+      "wised",
+      "wiseness",
+      "wise"
+    ],
+    "jawaban": "wise",
+    "penjelasan": "'Wise' (bijaksana) adalah kata sifat yang menjelaskan 'decision'.",
+    "penjelasan_en": "'Wise' is an adjective that describes the noun 'decision'."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "expert",
+    "pertanyaan": "She is ___ to her family and always puts them first.",
+    "pilihan": [
+      "devote",
+      "devoted",
+      "devotion",
+      "devotedly"
+    ],
+    "jawaban": "devoted",
+    "penjelasan": "'Devoted' (setia dan penuh kasih) melengkapi 'is' sebagai adjective.",
+    "penjelasan_en": "'Devoted' is an adjective that completes 'is'."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "expert",
+    "pertanyaan": "The match was ___ because of the heavy rain.",
+    "pilihan": [
+      "postponing",
+      "postponed",
+      "postpone",
+      "postponement"
+    ],
+    "jawaban": "postponed",
+    "penjelasan": "'Postponed' (ditunda) dipakai dalam bentuk pasif: 'was postponed'.",
+    "penjelasan_en": "'Was postponed' is the passive form, meaning 'was delayed'."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "expert",
+    "pertanyaan": "Which word means 'rendah hati'?",
+    "pilihan": [
+      "humor",
+      "humble",
+      "hurry",
+      "hungry"
+    ],
+    "jawaban": "humble",
+    "penjelasan": "'Humble' berarti rendah hati.",
+    "penjelasan_en": "'Humble' means modest or not proud."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "expert",
+    "pertanyaan": "Which word means 'mengumpulkan'?",
+    "pilihan": [
+      "garbage",
+      "gaze",
+      "gather",
+      "gift"
+    ],
+    "jawaban": "gather",
+    "penjelasan": "'Gather' (mengumpulkan) berarti membawa atau menyatukan benda atau orang.",
+    "penjelasan_en": "'Gather' means to bring things or people together."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "expert",
+    "pertanyaan": "He ___ a lot of money on the new car.",
+    "pilihan": [
+      "spent",
+      "spending",
+      "spend",
+      "spends"
+    ],
+    "jawaban": "spent",
+    "penjelasan": "Bentuk lampau dari 'spend' (menghabiskan uang) adalah 'spent'.",
+    "penjelasan_en": "The past tense of 'spend' is 'spent'."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "expert",
+    "pertanyaan": "The company will ___ new employees next month.",
+    "pilihan": [
+      "hair",
+      "hear",
+      "hire",
+      "hour"
+    ],
+    "jawaban": "hire",
+    "penjelasan": "'Hire' (mempekerjakan) berarti menerima seseorang untuk bekerja.",
+    "penjelasan_en": "'Hire' means to employ someone."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "expert",
+    "pertanyaan": "What is the opposite of 'generous'?",
+    "pilihan": [
+      "Brave",
+      "Gentle",
+      "Selfish",
+      "Honest"
+    ],
+    "jawaban": "Selfish",
+    "penjelasan": "'Selfish' (egois) adalah lawan kata 'generous' (dermawan).",
+    "penjelasan_en": "'Selfish' is the opposite of 'generous'."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "expert",
+    "pertanyaan": "Which word means 'mengurangi'?",
+    "pilihan": [
+      "reduce",
+      "reproduce",
+      "introduce",
+      "produce"
+    ],
+    "jawaban": "reduce",
+    "penjelasan": "'Reduce' (mengurangi) berarti membuat sesuatu menjadi lebih sedikit.",
+    "penjelasan_en": "'Reduce' means to make something smaller or less."
+  },
+  {
+    "bagian": "kosakata",
+    "level": "expert",
+    "pertanyaan": "The ___ of the story was very surprising.",
+    "pilihan": [
+      "ending",
+      "endure",
+      "endless",
+      "end"
+    ],
+    "jawaban": "ending",
+    "penjelasan": "'Ending' (akhir cerita) adalah kata benda setelah 'The'.",
+    "penjelasan_en": "'Ending' is a noun after 'The'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "expert",
+    "pertanyaan": "The ___ of the project took three months.",
+    "pilihan": [
+      "completely",
+      "complete",
+      "completion",
+      "completed"
+    ],
+    "jawaban": "completion",
+    "penjelasan": "Setelah 'The' dan sebelum 'of', dibutuhkan kata benda: 'completion' (penyelesaian).",
+    "penjelasan_en": "After 'The' and before 'of', we need a noun: 'completion'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "expert",
+    "pertanyaan": "The ___ student won the competition.",
+    "pilihan": [
+      "talently",
+      "talented",
+      "talent",
+      "talenting"
+    ],
+    "jawaban": "talented",
+    "penjelasan": "Di antara 'The' dan 'student' dibutuhkan adjective: 'talented' (berbakat).",
+    "penjelasan_en": "Between 'The' and 'student' we need an adjective: 'talented'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "expert",
+    "pertanyaan": "She speaks English ___.",
+    "pilihan": [
+      "fluent",
+      "fluents",
+      "fluently",
+      "fluency"
+    ],
+    "jawaban": "fluently",
+    "penjelasan": "Kata yang menjelaskan kata kerja 'speaks' adalah adverb: 'fluently'.",
+    "penjelasan_en": "The word describing the verb 'speaks' must be an adverb: 'fluently'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "expert",
+    "pertanyaan": "He showed great ___ during the rescue.",
+    "pilihan": [
+      "encourage",
+      "courageously",
+      "courage",
+      "courageous"
+    ],
+    "jawaban": "courage",
+    "penjelasan": "Setelah 'great', dibutuhkan kata benda: 'courage' (keberanian).",
+    "penjelasan_en": "After 'great', we need a noun: 'courage'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "expert",
+    "pertanyaan": "The rain will ___ the crops if it continues.",
+    "pilihan": [
+      "damage",
+      "damaging",
+      "damages",
+      "damaged"
+    ],
+    "jawaban": "damage",
+    "penjelasan": "Setelah modal 'will', kata kerja harus bentuk dasar: 'damage'.",
+    "penjelasan_en": "After the modal 'will', the verb uses the base form: 'damage'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "expert",
+    "pertanyaan": "It was a ___ experience that I will never forget.",
+    "pilihan": [
+      "memorize",
+      "memorable",
+      "memory",
+      "memorably"
+    ],
+    "jawaban": "memorable",
+    "penjelasan": "Setelah 'a' dan sebelum 'experience', dibutuhkan adjective: 'memorable'.",
+    "penjelasan_en": "After 'a' and before 'experience', we need an adjective: 'memorable'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "expert",
+    "pertanyaan": "The results were ___, so we had to try again.",
+    "pilihan": [
+      "disappointment",
+      "disappoint",
+      "disappointingly",
+      "disappointing"
+    ],
+    "jawaban": "disappointing",
+    "penjelasan": "Kata sifat 'disappointing' (mengecewakan) menjelaskan 'results'.",
+    "penjelasan_en": "'Disappointing' is an adjective that describes 'results'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "expert",
+    "pertanyaan": "Her ___ to help others is admirable.",
+    "pilihan": [
+      "willingly",
+      "willingness",
+      "willful",
+      "willed"
+    ],
+    "jawaban": "willingness",
+    "penjelasan": "Setelah 'Her' dan sebelum 'to help', dibutuhkan kata benda: 'willingness' (kesediaan).",
+    "penjelasan_en": "After 'Her' and before 'to help', we need a noun: 'willingness'."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "expert",
+    "pertanyaan": "Which word is an adjective meaning 'mudah marah'?",
+    "pilihan": [
+      "irritably",
+      "irritate",
+      "irritation",
+      "irritable"
+    ],
+    "jawaban": "irritable",
+    "penjelasan": "'Irritable' (mudah marah) adalah kata sifat.",
+    "penjelasan_en": "'Irritable' is an adjective meaning easily annoyed."
+  },
+  {
+    "bagian": "kelas_kata",
+    "level": "expert",
+    "pertanyaan": "The coffee is too ___ to drink right now.",
+    "pilihan": [
+      "hot",
+      "hotly",
+      "heated",
+      "heat"
+    ],
+    "jawaban": "hot",
+    "penjelasan": "Setelah 'too' dibutuhkan adjective: 'hot' (panas).",
+    "penjelasan_en": "After 'too', we need an adjective: 'hot'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "expert",
+    "pertanyaan": "The man ___ lives next door is a doctor.",
+    "pilihan": [
+      "which",
+      "who",
+      "whose",
+      "whom"
+    ],
+    "jawaban": "who",
+    "penjelasan": "Untuk orang sebagai subjek kalimat relatif, pakai 'who'.",
+    "penjelasan_en": "'Who' is the relative pronoun for people as the subject."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "expert",
+    "pertanyaan": "The book ___ I bought yesterday is very interesting.",
+    "pilihan": [
+      "whom",
+      "whose",
+      "who",
+      "which"
+    ],
+    "jawaban": "which",
+    "penjelasan": "Untuk benda, pakai relative pronoun 'which'.",
+    "penjelasan_en": "'Which' is the relative pronoun for things."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "expert",
+    "pertanyaan": "Nobody ___ the answer to the question.",
+    "pilihan": [
+      "know",
+      "known",
+      "knows",
+      "knowing"
+    ],
+    "jawaban": "knows",
+    "penjelasan": "'Nobody' adalah kata ganti tak tentu tunggal, jadi kata kerjanya 'knows'.",
+    "penjelasan_en": "'Nobody' is singular, so the verb is 'knows'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "expert",
+    "pertanyaan": "I did the whole project ___.",
+    "pilihan": [
+      "mine",
+      "my",
+      "me",
+      "myself"
+    ],
+    "jawaban": "myself",
+    "penjelasan": "Reflexive 'myself' dipakai untuk menegaskan bahwa saya melakukannya sendiri.",
+    "penjelasan_en": "The reflexive 'myself' emphasizes that I did it alone."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "expert",
+    "pertanyaan": "Both of ___ are students at this school.",
+    "pilihan": [
+      "ours",
+      "we",
+      "our",
+      "us"
+    ],
+    "jawaban": "us",
+    "penjelasan": "Setelah 'Both of', pakai bentuk objek: 'us'.",
+    "penjelasan_en": "After 'Both of', use the object form: 'us'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "expert",
+    "pertanyaan": "Whose pen is this? It is ___.",
+    "pilihan": [
+      "her",
+      "hers",
+      "herself",
+      "she"
+    ],
+    "jawaban": "hers",
+    "penjelasan": "'Hers' berdiri sendiri sebagai jawaban kepemilikan: 'milik dia'.",
+    "penjelasan_en": "'Hers' stands alone as a possessive pronoun meaning 'belongs to her'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "expert",
+    "pertanyaan": "The boys are here. Please tell ___ to wait.",
+    "pilihan": [
+      "theirs",
+      "them",
+      "they",
+      "their"
+    ],
+    "jawaban": "them",
+    "penjelasan": "'Tell' diikuti objek, jadi pakai bentuk objek jamak: 'them'.",
+    "penjelasan_en": "'Tell' is followed by an object, so use the object pronoun 'them'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "expert",
+    "pertanyaan": "She asked ___ if I was ready to leave.",
+    "pilihan": [
+      "mine",
+      "me",
+      "I",
+      "my"
+    ],
+    "jawaban": "me",
+    "penjelasan": "Setelah kata kerja 'asked', pakai bentuk objek: 'me'.",
+    "penjelasan_en": "After the verb 'asked', use the object form: 'me'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "expert",
+    "pertanyaan": "Neither of the girls ___ coming to the party.",
+    "pilihan": [
+      "be",
+      "were",
+      "are",
+      "is"
+    ],
+    "jawaban": "is",
+    "penjelasan": "'Neither' dengan kata benda tunggal memakai kata kerja tunggal: 'is'.",
+    "penjelasan_en": "'Neither' takes a singular verb, so use 'is'."
+  },
+  {
+    "bagian": "tata_bahasa",
+    "level": "expert",
+    "pertanyaan": "I'm not sure what ___ wants for dinner.",
+    "pilihan": [
+      "him",
+      "his",
+      "he",
+      "himself"
+    ],
+    "jawaban": "he",
+    "penjelasan": "Setelah 'what' sebagai subjek kalimat kedua, pakai bentuk subjek: 'he'.",
+    "penjelasan_en": "Here 'he' is the subject of the clause 'what he wants', so use the subject form."
   }
 ]
