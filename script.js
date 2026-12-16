@@ -45,7 +45,7 @@ const S = {
     tips: 'Tips: tekan 1–4 untuk memilih, Enter untuk lanjut',
     btnNext: 'Lanjut →', btnFinish: 'Lihat hasil 🎉',
     qProgress: '{bagian} · {i}/{n}',
-    correct: 'Benar! 🎉', wrongMsg: 'Belum tepat 🤔',
+    correct: 'Benar! 🎉', wrongMsg: 'Belum tepat 🤔', tryAgain: 'Coba pilih jawaban lain.',
     answerWas: 'Jawaban yang benar: ',
     savedFail: 'Hasil belum tersimpan ke server. Coba lagi nanti.',
     partDone: '{bagian} selesai: {skor}/{total}',
@@ -63,6 +63,9 @@ const S = {
     levelNow: 'Level saat ini', levelNotYet: 'Belum dites',
     weakest: 'Bagian yang perlu diperkuat: {bagian}',
     modulTitle: 'Modul yang disarankan', modulSoon: 'Segera hadir',
+    modulOpen: 'Buka modul', modulRecommended: 'Disarankan', modulBack: '← Kembali ke papan skor',
+    modulGoal: 'Tujuan', modulShowAns: 'Lihat jawaban', modulEnglishOnly: 'Materi modul ini berbahasa Inggris.',
+    modulFail: 'Modul belum tersedia.',
     modulAllGood: 'Semua bagian sudah cukup baik. Lanjutkan dengan pasangan belajar.',
     pairTitle: 'Pasangan belajar',
     pairNote: 'Dicari dari pengguna lain dengan skor per bagian yang paling mirip.',
@@ -112,7 +115,13 @@ const S = {
     certRejected: 'Sertifikat sebelumnya ditolak. Silakan kirim ulang.',
     certApproved: 'Akun instruktur aktif',
     instrSoon: 'Daftar murid, pembuatan soal, dan chat group untuk instruktur segera hadir.',
-    instrFail: 'Gagal mengirim sertifikat. Coba lagi.'
+    instrFail: 'Gagal mengirim sertifikat. Coba lagi.',
+    tabAdmin: 'Admin', adminTitle: 'Verifikasi Instruktur',
+    adminNone: 'Tidak ada sertifikat yang menunggu verifikasi.',
+    adminOpen: 'Lihat sertifikat ↗', adminApprove: 'Setujui', adminReject: 'Tolak',
+    adminApproved: 'Instruktur disetujui ✅', adminRejectedMsg: 'Sertifikat ditolak',
+    adminFail: 'Gagal memproses. Coba lagi.', adminLoading: 'Memuat daftar…',
+    adminConfirmReject: 'Tolak sertifikat ini?'
   },
   en: {
     brandSub: 'Pronoun practice, one step at a time',
@@ -154,7 +163,7 @@ const S = {
     tips: 'Tip: press 1–4 to choose, Enter to continue',
     btnNext: 'Next →', btnFinish: 'See results 🎉',
     qProgress: '{bagian} · {i}/{n}',
-    correct: 'Correct! 🎉', wrongMsg: 'Not quite 🤔',
+    correct: 'Correct! 🎉', wrongMsg: 'Not quite 🤔', tryAgain: 'Try another answer.',
     answerWas: 'The correct answer: ',
     savedFail: 'Result not saved to the server yet. Try again later.',
     partDone: '{bagian} done: {skor}/{total}',
@@ -172,6 +181,9 @@ const S = {
     levelNow: 'Current level', levelNotYet: 'Not tested yet',
     weakest: 'Part to strengthen: {bagian}',
     modulTitle: 'Recommended modules', modulSoon: 'Coming soon',
+    modulOpen: 'Open module', modulRecommended: 'Recommended', modulBack: '← Back to scoreboard',
+    modulGoal: 'Goal', modulShowAns: 'Show answers', modulEnglishOnly: 'This module is written in English.',
+    modulFail: 'This module is not available yet.',
     modulAllGood: 'All parts look good. Keep going with study partners.',
     pairTitle: 'Study partners',
     pairNote: 'Matched with other users whose part scores are closest to yours.',
@@ -221,7 +233,13 @@ const S = {
     certRejected: 'Your previous certificate was rejected. Please submit again.',
     certApproved: 'Instructor account active',
     instrSoon: 'Student list, question creation, and instructor group chat are coming soon.',
-    instrFail: 'Could not submit the certificate. Try again.'
+    instrFail: 'Could not submit the certificate. Try again.',
+    tabAdmin: 'Admin', adminTitle: 'Instructor Verification',
+    adminNone: 'No certificates are waiting for verification.',
+    adminOpen: 'View certificate ↗', adminApprove: 'Approve', adminReject: 'Reject',
+    adminApproved: 'Instructor approved ✅', adminRejectedMsg: 'Certificate rejected',
+    adminFail: 'Could not process. Try again.', adminLoading: 'Loading list…',
+    adminConfirmReject: 'Reject this certificate?'
   }
 };
 
@@ -284,6 +302,8 @@ let quiz = null;        // { bagian, items, i, skor, locked, last }
 let chatWith = null;
 let chatTimer = null;
 let profil = null;      // { role, status, nama_file } dari server
+let modules = [];       // materi belajar dari data/modules.json
+let modulOpen = null;   // { st, k } saat halaman baca modul terbuka
 
 // ----- Penyimpanan lokal (token dan id sesi saja) -----
 function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
@@ -386,10 +406,63 @@ function isUnlocked(u, st) {
   const prev = prevStage(st);
   return stageDone(u, prev) && LEVELS.indexOf(levelInfo(u, prev)) <= 1;
 }
-function modulCard(k) {
+const findModul = (st, k) => modules.find(m => (m.level || 'basic') === st && m.bagian === k) || null;
+function modulCard(st, k, recommended) {
+  const m = findModul(st, k);
+  if (!m) {
+    return `<div class="modul-card" data-k="${k}">
+      <div><strong>${pick(MODUL[k].nama)}</strong><p class="note">${pick(MODUL[k].desc)}</p></div>
+      <button class="btn ghost small" disabled>${T('modulSoon')}</button></div>`;
+  }
+  const chip = recommended ? `<span class="chip">${T('modulRecommended')}</span> ` : '';
   return `<div class="modul-card" data-k="${k}">
-    <div><strong>${pick(MODUL[k].nama)}</strong><p class="note">${pick(MODUL[k].desc)}</p></div>
-    <button class="btn ghost small" disabled>${T('modulSoon')}</button></div>`;
+    <div>${chip}<strong>${esc(pick(m.judul))}</strong><p class="note">${esc(pick(m.tujuan))}</p></div>
+    <button class="btn primary small" data-modul="${st}|${k}">${T('modulOpen')}</button></div>`;
+}
+
+// ----- Halaman baca modul -----
+const tx = v => (v && typeof v === 'object') ? (v[lang] || v.en || v.id || '') : String(v == null ? '' : v);
+const rich = v => esc(tx(v)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+
+function renderBlok(b) {
+  switch (b.tipe) {
+    case 'h': return `<h4 class="m-h">${rich(b.teks)}</h4>`;
+    case 'p': return `<p class="m-p">${rich(b.teks)}</p>`;
+    case 'daftar': return `<ul class="m-list">${b.item.map(i => `<li>${rich(i)}</li>`).join('')}</ul>`;
+    case 'catatan': return `<div class="m-note">${b.judul ? `<strong>${rich(b.judul)}</strong>` : ''}<p>${rich(b.teks)}</p></div>`;
+    case 'tabel': return `<div class="m-tbl-wrap"><table class="m-tbl"><thead><tr>${b.kepala.map(c => `<th>${rich(c)}</th>`).join('')}</tr></thead>
+      <tbody>${b.baris.map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    case 'latihan': {
+      const items = b.item && b.item.length ? `<ol class="m-list m-ol">${b.item.map(i => `<li>${rich(i)}</li>`).join('')}</ol>` : '';
+      const kunci = b.kunci && b.kunci.length
+        ? `<details class="m-ans"><summary>${T('modulShowAns')}</summary><ol class="m-list m-ol">${b.kunci.map(i => `<li>${rich(i)}</li>`).join('')}</ol></details>` : '';
+      return `<div class="m-practice"><strong>${rich(b.judul)}</strong>${b.petunjuk ? `<p class="m-p">${rich(b.petunjuk)}</p>` : ''}${items}${kunci}</div>`;
+    }
+    default: return '';
+  }
+}
+
+function drawModul() {
+  const box = $('#skorContent');
+  const m = modulOpen && findModul(modulOpen.st, modulOpen.k);
+  if (!box || !m) return;
+  const bahasaNote = (m.bahasa === 'en' && lang === 'id') ? `<p class="note">${T('modulEnglishOnly')}</p>` : '';
+  box.innerHTML = `<div class="modul-reader" data-k="${modulOpen.k}">
+    <button class="btn ghost small" data-go="skor">${T('modulBack')}</button>
+    <p class="eyebrow" style="margin-top:16px">${esc(namaStage(modulOpen.st))} · ${esc(namaBagian(modulOpen.k))}</p>
+    <h3 class="m-title">${esc(pick(m.judul))}</h3>
+    <div class="m-goal"><strong>${T('modulGoal')}</strong><p>${esc(pick(m.tujuan))}</p></div>
+    ${bahasaNote}
+    ${m.isi.map(renderBlok).join('')}
+    <button class="btn ghost small" data-go="skor" style="margin-top:20px">${T('modulBack')}</button>
+  </div>`;
+}
+
+function openModul(st, k) {
+  if (!findModul(st, k)) return toast(T('modulFail'), 'bad');
+  modulOpen = { st, k };
+  drawModul();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 const sudahSemua = u => stageDone(u, 'basic');
 const adaHasil = u => KEYS.some(k => u.hasil && u.hasil[k]);
@@ -416,6 +489,7 @@ function setLang(l) {
   store('pronountalk_lang', l);
   applyStatic();
   if (quiz) return drawQuiz();
+  if (modulOpen && currentTab === 'skor') return drawModul();
   if (!$('#bioScreen').classList.contains('hidden')) {
     const u = currentUser();
     $('#bioTitle').textContent = T(u && u.bio ? 'bioEdit' : 'bioNew');
@@ -479,6 +553,7 @@ function showScreen(id) { $$('.screen').forEach(s => s.classList.toggle('hidden'
 
 function showTab(name) {
   quiz = null;
+  modulOpen = null;
   if (name !== 'teman') { chatWith = null; clearInterval(chatTimer); }
   currentTab = name;
   $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
@@ -490,6 +565,32 @@ function showTab(name) {
   if (name === 'soal') renderSoal(u);
   if (name === 'teman') renderTeman();
   if (name === 'instruktur') renderInstruktur();
+  if (name === 'admin') renderAdmin();
+}
+
+// Tab Admin dibuat lewat JS supaya index.html tidak perlu diubah
+function ensureAdminUi() {
+  const isAdm = !!(profil && profil.admin);
+  let tab = $('#tabAdmin');
+  if (!isAdm) { if (tab) tab.classList.add('hidden'); return; }
+  if (!tab) {
+    const ref = $('#tabInstruktur');
+    const panelRef = $('#tab-instruktur');
+    if (!ref || !panelRef) return;
+    tab = document.createElement('button');
+    tab.className = 'tab';
+    tab.id = 'tabAdmin';
+    tab.dataset.tab = 'admin';
+    ref.after(tab);
+    const panel = document.createElement('section');
+    panel.className = 'panel hidden';
+    panel.id = 'tab-admin';
+    panel.innerHTML = `<h2 id="adminHeading"></h2><div id="adminContent"></div>`;
+    panelRef.after(panel);
+  }
+  tab.classList.remove('hidden');
+  tab.innerHTML = `<span class="t-ico">🛡️</span> ${esc(T('tabAdmin'))}`;
+  $('#adminHeading').textContent = T('adminTitle');
 }
 
 // Alur: login -> biodata -> dashboard
@@ -497,6 +598,7 @@ function route() {
   const u = currentUser();
   $('#logoutBtn').classList.toggle('hidden', !u);
   $('#tabInstruktur').classList.toggle('hidden', !(profil && profil.role === 'instruktur'));
+  ensureAdminUi();
   if (!u) return showScreen('authScreen');
   if (!u.bio) return openBioForm(u);
   showScreen('dashScreen');
@@ -638,12 +740,12 @@ function startQuiz(st, k) {
   }
   const items = questions.filter(q => (q.level || 'basic') === st && q.bagian === k);
   if (!items.length) { toast(T('soalNone'), 'bad'); return; }
-  quiz = { stage: st, bagian: k, items, i: 0, skor: 0, locked: false, last: -1 };
+  quiz = { stage: st, bagian: k, items, i: 0, skor: 0, locked: false, last: -1, lastOk: false };
   drawQuiz();
 }
 
 function drawQuiz() {
-  const wasLocked = quiz.locked, last = quiz.last;
+  const wasLocked = quiz.locked, last = quiz.last, lastOk = quiz.lastOk;
   $('#soalContent').innerHTML = `
     <div class="quiz" data-k="${quiz.bagian}">
       <div class="quiz-top">
@@ -660,7 +762,7 @@ function drawQuiz() {
       </div>
     </div>`;
   renderQ();
-  if (wasLocked) markAnswer(last);
+  if (wasLocked) markAnswer(last, lastOk);
 }
 
 function renderQ() {
@@ -679,20 +781,23 @@ function renderQ() {
   ).join('');
 }
 
-function markAnswer(idx) {
+// Satu kesempatan per soal. Benar: sorot jawaban dan buka penjelasan.
+// Salah: hanya tandai pilihan itu, jawaban benar dan penjelasan tidak dibuka, pilihan lain terkunci.
+function markAnswer(idx, benar) {
   const it = quiz.items[quiz.i];
   quiz.locked = true;
   quiz.last = idx;
-  const benar = it.pilihan[idx] === it.jawaban;
-  const btns = $$('#qopts .opt');
-  btns.forEach(b => {
+  quiz.lastOk = benar;
+  $$('#qopts .opt').forEach(b => {
     b.disabled = true;
-    if (it.pilihan[Number(b.dataset.idx)] === it.jawaban) b.classList.add('correct');
+    if (benar && it.pilihan[Number(b.dataset.idx)] === it.jawaban) b.classList.add('correct');
   });
-  if (!benar) btns[idx].classList.add('wrong');
+  if (!benar) { const w = $$('#qopts .opt')[idx]; if (w) w.classList.add('wrong'); }
   const fb = $('#qfb');
   fb.className = 'feedback show ' + (benar ? 'ok' : 'bad');
-  fb.innerHTML = `<strong>${benar ? T('correct') : T('wrongMsg')}</strong> ${benar ? '' : `${esc(T('answerWas'))}<b>${esc(it.jawaban)}</b>. `}${esc(qExpl(it))}`;
+  fb.innerHTML = benar
+    ? `<strong>${T('correct')}</strong> ${esc(qExpl(it))}`
+    : `<strong>${T('wrongMsg')}</strong>`;
   $('#qnext').classList.remove('hidden');
   $('#qnext').focus();
 }
@@ -700,8 +805,9 @@ function markAnswer(idx) {
 function answer(idx) {
   if (!quiz || quiz.locked) return;
   const it = quiz.items[quiz.i];
-  if (it.pilihan[idx] === it.jawaban) quiz.skor++;
-  markAnswer(idx);
+  const benar = it.pilihan[idx] === it.jawaban;
+  if (benar) quiz.skor++;
+  markAnswer(idx, benar);
 }
 
 function nextQ() {
@@ -815,7 +921,9 @@ function renderSkor(u) {
     if (!stageDone(u, st)) inner = `<p class="note">${T('modulNeedTest', { stage: namaStage(st) })}</p>`;
     else {
       const perlu = KEYS.filter(k => pct(u.hasil[hk(st, k)]) < BATAS_MODUL);
-      inner = perlu.length ? perlu.map(k => modulCard(k)).join('') : `<p class="note">${T('modulAllGood')}</p>`;
+      const lain = KEYS.filter(k => !perlu.includes(k) && findModul(st, k));
+      const kartu = perlu.map(k => modulCard(st, k, true)).concat(lain.map(k => modulCard(st, k, false))).join('');
+      inner = (perlu.length ? '' : `<p class="note">${T('modulAllGood')}</p>`) + kartu;
     }
     return `<h3 class="section-title">${T('modulStageTitle', { stage: namaStage(st) })}</h3><div class="stack">${inner}</div>`;
   }).join('');
@@ -1009,6 +1117,7 @@ document.addEventListener('click', e => {
   const t = e.target;
   const lg = t.closest('[data-set-lang]');  if (lg) return setLang(lg.dataset.setLang);
   const th = t.closest('[data-set-theme]'); if (th) return setTheme(th.dataset.setTheme);
+  const mo = t.closest('[data-modul]');     if (mo) { const [mst, mk] = mo.dataset.modul.split('|'); return openModul(mst, mk); }
   const tab = t.closest('.tab');            if (tab) return showTab(tab.dataset.tab);
   const go = t.closest('[data-go]');        if (go) return showTab(go.dataset.go);
   const st = t.closest('[data-start]');     if (st) return startQuiz(st.dataset.stage, st.dataset.start);
@@ -1020,6 +1129,7 @@ document.addEventListener('click', e => {
   const req = t.closest('[data-req]');      if (req) return sendRequest(req.dataset.req);
   const ch = t.closest('[data-chat]');      if (ch) { chatWith = ch.dataset.chat; return showTab('teman'); }
   const rs = t.closest('[data-respond]');   if (rs) return respond(rs.dataset.respond, rs.dataset.terima === '1');
+  const ar = t.closest('[data-admin-review]'); if (ar) return adminReview(ar.dataset.adminReview, ar.dataset.setuju === '1');
   if (t.closest('#closeChat')) {
     chatWith = null; clearInterval(chatTimer);
     const p = $('#chatPanel'); if (p) p.classList.add('hidden');
@@ -1104,6 +1214,51 @@ document.addEventListener('submit', async e => {
   } finally { setBusy(e.target, false); }
 });
 
+// ----- Admin: verifikasi sertifikat instruktur -----
+async function renderAdmin() {
+  const box = $('#adminContent');
+  if (!box) return;
+  if (!profil || !profil.admin) { box.innerHTML = ''; return; }
+  box.innerHTML = `<p class="note">${T('adminLoading')}</p>`;
+  let r;
+  try { r = await apiPost('admin_list'); }
+  catch (err) { box.innerHTML = `<p class="note">${T('networkFail')}</p>`; return; }
+  if (!r.ok) { box.innerHTML = `<p class="note">${esc(r.error || T('adminFail'))}</p>`; return; }
+  if (!r.list.length) {
+    box.innerHTML = `<div class="empty"><div class="big">📭</div><p class="note">${T('adminNone')}</p></div>`;
+    return;
+  }
+  box.innerHTML = `<div class="stack">${r.list.map(x => {
+    const link = /^https:\/\/(drive|docs)\.google\.com\//.test(x.url)
+      ? `<a class="btn ghost small" href="${esc(x.url)}" target="_blank" rel="noopener">${T('adminOpen')}</a>` : '';
+    return `<div class="pair-card admin-card">
+      <div class="avatar">${initial(x.nama)}</div>
+      <div class="grow">
+        <strong>${esc(x.nama)}</strong>
+        <p class="note">${esc(x.sekolah)}</p>
+        <p class="note">${esc(x.nama_file)}</p>
+        <div class="admin-actions">
+          ${link}
+          <button class="btn primary small" data-admin-review="${esc(x.id)}" data-setuju="1">${T('adminApprove')}</button>
+          <button class="btn ghost small" data-admin-review="${esc(x.id)}" data-setuju="0">${T('adminReject')}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+async function adminReview(id, setuju) {
+  if (!setuju && !confirm(T('adminConfirmReject'))) return;
+  try {
+    const r = await apiPost('admin_review', { id, setuju });
+    if (!r.ok) return toast(r.error || T('adminFail'), 'bad');
+    toast(setuju ? T('adminApproved') : T('adminRejectedMsg'), setuju ? 'ok' : 'info');
+    renderAdmin();
+  } catch (err) {
+    toast(T('networkFail'), 'bad');
+  }
+}
+
 // ----- Mulai aplikasi -----
 async function init() {
   lang = load('pronountalk_lang') === 'en' ? 'en' : 'id';
@@ -1120,6 +1275,12 @@ async function init() {
     $('#authMsg').textContent = T('soalLoadFail', { err: err.message });
     return;
   }
+
+  // Materi belajar bersifat tambahan: kalau gagal dimuat, aplikasi tetap jalan
+  try {
+    const r = await fetch('data/modules.json', { cache: 'no-cache' });
+    if (r.ok) { const d = await r.json(); if (Array.isArray(d)) modules = d; }
+  } catch (err) { modules = []; }
 
   const id = getSession();
   if (id && getToken()) {
