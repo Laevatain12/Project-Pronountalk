@@ -1,0 +1,286 @@
+[
+  {
+    "level": "basic",
+    "bagian": "kelas_kata",
+    "bahasa": "en",
+    "judul": { "id": "Kelas Kata: Jenis-jenis Kata", "en": "Word Classes" },
+    "tujuan": {
+      "id": "Mengenali tugas tiap kata dalam kalimat dan memakai kelas kata utama dengan tepat.",
+      "en": "Recognize the jobs that words do in a sentence and use the major word classes accurately."
+    },
+    "isi": [
+      { "tipe": "h", "teks": "1.1 What Are Word Classes?" },
+      { "tipe": "p", "teks": "Word classes, also known as **parts of speech**, are categories of words grouped according to their grammatical behavior and function. A word's class helps us understand how it works in a sentence. For example, a noun can name a person or thing, while a verb can express an action or state." },
+      { "tipe": "p", "teks": "The eight traditional major word classes are nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions, and interjections." },
+      { "tipe": "tabel", "kepala": ["Word class", "Main job", "Examples"], "baris": [
+        ["Noun", "Names a person, place, thing, or idea", "teacher, city, phone, freedom"],
+        ["Pronoun", "Replaces or refers to a noun phrase", "I, she, them, ours"],
+        ["Verb", "Expresses an action, event, or state", "write, happen, seem"],
+        ["Adjective", "Describes or classifies a noun", "bright, useful, careful"],
+        ["Adverb", "Modifies a verb, adjective, adverb, or clause", "slowly, very, often"],
+        ["Preposition", "Shows a relationship, often of time, place, or direction", "in, at, under, toward"],
+        ["Conjunction", "Connects words, phrases, or clauses", "and, but, because"],
+        ["Interjection", "Expresses a reaction or feeling", "Wow!, Ouch!, Hey!"]
+      ] },
+
+      { "tipe": "h", "teks": "1.2 Nouns" },
+      { "tipe": "p", "teks": "A **noun** names a person, place, thing, animal, or idea. Nouns can function as subjects, objects, and complements." },
+      { "tipe": "tabel", "kepala": ["Type", "Meaning", "Examples"], "baris": [
+        ["Common", "A general name", "teacher, country, river"],
+        ["Proper", "A specific name; normally capitalized", "Maya, Indonesia, Monday"],
+        ["Concrete", "Something experienced through the senses", "flower, music, chocolate"],
+        ["Abstract", "An idea, quality, or feeling", "honesty, courage, happiness"],
+        ["Collective", "A group considered as a unit", "team, family, audience"]
+      ] },
+      { "tipe": "p", "teks": "**Example:** The **team** visited **Jakarta** and showed great **courage**." },
+
+      { "tipe": "h", "teks": "1.3 Pronouns" },
+      { "tipe": "p", "teks": "A **pronoun** replaces or refers to a noun phrase. It helps avoid repetition and makes communication smoother." },
+      { "tipe": "tabel", "kepala": ["Type", "Examples", "Example sentence"], "baris": [
+        ["Personal", "I, you, he, she, it, we, they; me, him, her, us, them", "They invited us."],
+        ["Possessive", "mine, yours, his, hers, ours, theirs", "This notebook is mine."],
+        ["Reflexive", "myself, yourself, herself, ourselves", "She prepared herself."],
+        ["Demonstrative", "this, that, these, those", "Those are delicious."],
+        ["Relative", "who, whom, whose, which, that", "The person who called is here."],
+        ["Interrogative", "who, what, which, whom, whose", "Who is at the door?"]
+      ] },
+
+      { "tipe": "h", "teks": "1.4 Verbs" },
+      { "tipe": "p", "teks": "A **verb** expresses an action, event, or state. A verb or verb phrase is central to the predicate of a clause." },
+      { "tipe": "daftar", "item": [
+        "**Action verbs:** describe physical or mental actions (run, write, believe, remember).",
+        "**Linking verbs:** connect the subject to a description or identity (be, seem, become, feel).",
+        "**Auxiliary verbs:** help form tense, voice, questions, and other structures (be, have, do).",
+        "**Modal verbs:** express ability, possibility, permission, advice, or obligation (can, might, may, should, must, will)."
+      ] },
+      { "tipe": "catatan", "judul": "Notice the difference", "teks": "She **runs** every morning. (action) | She **is** tired. (linking) | She **has finished** her work. (auxiliary + main verb)" },
+
+      { "tipe": "h", "teks": "1.5 Adjectives" },
+      { "tipe": "p", "teks": "An **adjective** describes or classifies a noun or pronoun. It commonly appears before a noun or after a linking verb." },
+      { "tipe": "p", "teks": "**Examples:** a useful book • an interesting lesson • The lesson is interesting." },
+      { "tipe": "p", "teks": "Adjectives can also show comparison: **bright – brighter – brightest**; **careful – more careful – most careful**; **good – better – best**." },
+
+      { "tipe": "h", "teks": "1.6 Adverbs" },
+      { "tipe": "p", "teks": "An **adverb** can modify a verb, adjective, another adverb, or a whole clause. Adverbs often express manner, time, place, frequency, or degree." },
+      { "tipe": "tabel", "kepala": ["Type", "Examples", "Example"], "baris": [
+        ["Manner", "carefully, quickly", "She listened carefully."],
+        ["Time", "today, yesterday, soon", "We will meet tomorrow."],
+        ["Place", "here, outside, nearby", "Please wait outside."],
+        ["Frequency", "always, often, rarely", "He rarely complains."],
+        ["Degree", "very, quite, almost", "The task is very easy."]
+      ] },
+
+      { "tipe": "h", "teks": "1.7 Prepositions" },
+      { "tipe": "p", "teks": "A **preposition** introduces a prepositional phrase and expresses a relationship such as time, place, direction, or manner." },
+      { "tipe": "daftar", "item": [
+        "**Time:** at 8:00, on Friday, in July.",
+        "**Place:** in the room, on the desk, under the chair.",
+        "**Direction:** to the station, into the building, across the road."
+      ] },
+
+      { "tipe": "h", "teks": "1.8 Conjunctions" },
+      { "tipe": "p", "teks": "A **conjunction** connects words, phrases, or clauses." },
+      { "tipe": "daftar", "item": [
+        "**Coordinating:** for, and, nor, but, or, yet, so (FANBOYS). Example: I called, but nobody answered.",
+        "**Subordinating:** because, although, if, when, while, since. Example: We left because it was late.",
+        "**Correlative:** either...or, neither...nor, both...and, not only...but also. Example: Both Mia and Dan attended."
+      ] },
+
+      { "tipe": "h", "teks": "1.9 Interjections" },
+      { "tipe": "p", "teks": "An **interjection** expresses a sudden reaction or emotion. Examples include **Wow!**, **Ouch!**, **Hurray!**, and **Oh!** Interjections are common in conversation and informal writing." },
+
+      { "tipe": "latihan", "judul": "Quick check", "petunjuk": "Identify the word class of the bold word in each sentence.", "item": [
+        "The **beautiful** garden attracts visitors.",
+        "She opened the box **carefully**.",
+        "**They** are learning English.",
+        "My brother **plays** football.",
+        "The keys are **under** the table.",
+        "I wanted to go, **but** I was busy.",
+        "**Wow!** That is amazing.",
+        "The **teacher** explained the lesson."
+      ], "kunci": [
+        "Beautiful — adjective", "Carefully — adverb", "They — pronoun", "Plays — verb",
+        "Under — preposition", "But — conjunction", "Wow — interjection", "Teacher — noun"
+      ] },
+      { "tipe": "latihan", "judul": "Mini test", "petunjuk": "Choose the correct answer.", "item": [
+        "Which word is an adjective? (a) beautifully (b) beautiful (c) beauty (d) beautify"
+      ], "kunci": ["B — beautiful"] }
+    ]
+  },
+
+  {
+    "level": "intermediate",
+    "bagian": "kelas_kata",
+    "bahasa": "en",
+    "judul": { "id": "Frasa (Phrases)", "en": "Phrases" },
+    "tujuan": {
+      "id": "Memahami bagaimana kelompok kata bekerja bersama sebagai satu unit tata bahasa.",
+      "en": "Understand how groups of words function together as single grammatical units."
+    },
+    "isi": [
+      { "tipe": "h", "teks": "2.1 What Is a Phrase?" },
+      { "tipe": "p", "teks": "A **phrase** is a word or group of related words that functions as a unit within a sentence. A phrase does not contain a subject–predicate relationship that makes it a complete clause. Phrases add detail and help organize information." },
+      { "tipe": "p", "teks": "**Examples:** the new student • has been working • very carefully • in the library." },
+
+      { "tipe": "h", "teks": "2.2 Noun Phrases" },
+      { "tipe": "p", "teks": "A **noun phrase** is built around a noun or pronoun and functions like a noun. It may include determiners and modifiers." },
+      { "tipe": "p", "teks": "**Examples:** the new student • my closest friend • a beautiful red flower • the books on the shelf." },
+      { "tipe": "p", "teks": "Sentence: **The new student** asked a question. The bold phrase functions as the subject." },
+
+      { "tipe": "h", "teks": "2.3 Verb Phrases" },
+      { "tipe": "p", "teks": "A **verb phrase** contains a main verb and may include one or more auxiliary verbs." },
+      { "tipe": "p", "teks": "**Examples:** is studying • has completed • will be working • should have finished." },
+      { "tipe": "p", "teks": "Sentence: They **have been studying** for two hours." },
+
+      { "tipe": "h", "teks": "2.4 Adjective Phrases" },
+      { "tipe": "p", "teks": "An **adjective phrase** is a phrase that functions as an adjective and describes a noun or pronoun." },
+      { "tipe": "p", "teks": "**Examples:** very beautiful • extremely difficult • full of confidence • proud of her work." },
+      { "tipe": "p", "teks": "Sentence: The examination was **extremely difficult**." },
+
+      { "tipe": "h", "teks": "2.5 Adverb Phrases" },
+      { "tipe": "p", "teks": "An **adverb phrase** functions as an adverb. It can modify a verb, adjective, or another adverb." },
+      { "tipe": "p", "teks": "**Examples:** very quickly • quite carefully • with great enthusiasm." },
+      { "tipe": "p", "teks": "Sentence: The team worked **with great enthusiasm**." },
+
+      { "tipe": "h", "teks": "2.6 Prepositional Phrases" },
+      { "tipe": "p", "teks": "A **prepositional phrase** begins with a preposition and includes its object, usually a noun phrase or pronoun." },
+      { "tipe": "p", "teks": "**Examples:** in the classroom • under the table • behind the building • after the meeting." },
+      { "tipe": "p", "teks": "A prepositional phrase may modify a noun or provide information about an action:" },
+      { "tipe": "daftar", "item": [
+        "The book **on the table** belongs to Sam. (modifies “book”)",
+        "We met **after the meeting**. (adds information about “met”)"
+      ] },
+
+      { "tipe": "h", "teks": "2.7 Phrase or Clause?" },
+      { "tipe": "tabel", "kepala": ["Phrase", "Clause"], "baris": [
+        ["in the garden", "the children are playing"],
+        ["a very useful guide", "the guide is useful"],
+        ["after the class", "after the class ended"],
+        ["to finish the project", "they finished the project"]
+      ] },
+      { "tipe": "p", "teks": "A clause has a subject and a predicate. A phrase does not have that complete subject–predicate structure. Compare: **after the class** (phrase) and **after the class ended** (clause)." },
+
+      { "tipe": "latihan", "judul": "Practice A", "petunjuk": "Identify the type of phrase in bold.", "item": [
+        "The **little boy** is playing outside.",
+        "She speaks **very confidently**.",
+        "The man **with a black jacket** is my uncle.",
+        "They **have been studying** for two hours.",
+        "The examination was **quite difficult**."
+      ], "kunci": [
+        "The little boy — noun phrase", "Very confidently — adverb phrase",
+        "With a black jacket — prepositional phrase", "Have been studying — verb phrase",
+        "Quite difficult — adjective phrase"
+      ] },
+      { "tipe": "latihan", "judul": "Practice B", "petunjuk": "Expand each word into a meaningful phrase: **student, book, beautiful, quickly, under**. Answers will vary." },
+      { "tipe": "latihan", "judul": "Practice C", "petunjuk": "Write five original sentences. Use at least three different phrase types. Answers will vary." },
+      { "tipe": "latihan", "judul": "Mini test", "petunjuk": "Choose the correct answer.", "item": [
+        "Which is a noun phrase? (a) very quickly (b) the old building (c) behind the door (d) has slept"
+      ], "kunci": ["B — the old building"] }
+    ]
+  },
+
+  {
+    "level": "expert",
+    "bagian": "kelas_kata",
+    "bahasa": "en",
+    "judul": { "id": "Klausa dan Tata Bahasa Terpadu", "en": "Clauses and Integrated Grammar" },
+    "tujuan": {
+      "id": "Mengenali klausa, memahami cara kerjanya, dan menghubungkan gagasan dalam kalimat yang akurat.",
+      "en": "Recognize clauses, understand how they work, and connect ideas in accurate sentences."
+    },
+    "isi": [
+      { "tipe": "h", "teks": "3.1 What Is a Clause?" },
+      { "tipe": "p", "teks": "A **clause** is a grammatical unit that contains a subject and a predicate. A clause may express a complete thought or depend on another clause to complete its meaning." },
+      { "tipe": "p", "teks": "**Examples:** She is reading. • Because he was tired. • The students completed the task." },
+
+      { "tipe": "h", "teks": "3.2 Independent Clauses" },
+      { "tipe": "p", "teks": "An **independent clause** expresses a complete thought and can stand alone as a sentence." },
+      { "tipe": "p", "teks": "**Examples:** She likes English. • They went to class. • I finished my homework." },
+
+      { "tipe": "h", "teks": "3.3 Dependent Clauses" },
+      { "tipe": "p", "teks": "A **dependent clause** contains a subject and a verb but cannot stand alone as a complete sentence in its intended grammatical role. It depends on another clause." },
+      { "tipe": "p", "teks": "**Examples:** because she was tired • although it was raining • when the teacher arrived." },
+      { "tipe": "catatan", "judul": "Make it complete", "teks": "Fragment: **Because she was tired.**\nComplete sentence: **She went to bed because she was tired.**" },
+
+      { "tipe": "h", "teks": "3.4 Noun Clauses" },
+      { "tipe": "p", "teks": "A **noun clause** is a dependent clause that functions as a noun. It can act as a subject, object, or complement. It may begin with words such as **that, what, who, whether, if, why, how, when,** or **where**." },
+      { "tipe": "daftar", "item": [
+        "**Subject:** What she said surprised everyone.",
+        "**Object:** I believe that he is honest.",
+        "**Complement:** The problem is that we do not have enough time."
+      ] },
+
+      { "tipe": "h", "teks": "3.5 Adjective Clauses (Relative Clauses)" },
+      { "tipe": "p", "teks": "An **adjective clause** modifies a noun or pronoun. It often begins with a relative word such as **who, whom, whose, which,** or **that**." },
+      { "tipe": "daftar", "item": [
+        "The woman **who teaches English** is friendly.",
+        "The book **that I borrowed** is interesting.",
+        "The student **whose bag was missing** reported it."
+      ] },
+      { "tipe": "p", "teks": "A defining (restrictive) relative clause gives essential information: **Students who practice regularly improve.** A non-defining (non-restrictive) relative clause adds extra information and is set off by commas: **My brother, who lives in London, is a doctor.**" },
+
+      { "tipe": "h", "teks": "3.6 Adverb Clauses" },
+      { "tipe": "p", "teks": "An **adverb clause** modifies a verb, adjective, adverb, or the main clause. It can express time, reason, condition, contrast, purpose, or result." },
+      { "tipe": "tabel", "kepala": ["Meaning", "Common markers", "Example"], "baris": [
+        ["Time", "when, while, before, after, until", "Call me when you arrive."],
+        ["Reason", "because, since, as", "She stayed home because she was sick."],
+        ["Condition", "if, unless, provided that", "If you practice, you will improve."],
+        ["Contrast", "although, though, even though", "Although he was tired, he continued."],
+        ["Purpose", "so that, in order that", "She studied so that she could pass."]
+      ] },
+
+      { "tipe": "h", "teks": "3.7 Sentence Structures" },
+      { "tipe": "tabel", "kepala": ["Structure", "Description", "Example"], "baris": [
+        ["Simple", "One independent clause", "She reads books."],
+        ["Compound", "Two or more independent clauses", "I called, but nobody answered."],
+        ["Complex", "One independent clause + at least one dependent clause", "She stayed home because she was sick."],
+        ["Compound-complex", "At least two independent clauses + at least one dependent clause", "Although it rained, we went out, and we enjoyed the day."]
+      ] },
+
+      { "tipe": "latihan", "judul": "Practice", "petunjuk": "Find the clause asked for in each sentence.", "item": [
+        "Identify the independent clause: “When the class ended, the students left.”",
+        "Identify the noun clause: “I know what you mean.”",
+        "Identify the adjective clause: “The book that you recommended is excellent.”",
+        "Identify the adverb clause: “We stayed inside because it was raining.”"
+      ], "kunci": [
+        "the students left", "what you mean", "that you recommended", "because it was raining"
+      ] },
+      { "tipe": "latihan", "judul": "Write", "petunjuk": "Write one sentence using each type of dependent clause. Answers will vary." },
+      { "tipe": "latihan", "judul": "Mini test", "petunjuk": "Choose the correct answer.", "item": [
+        "Which sentence contains an adverb clause? (a) The boy is kind. (b) She left because she was tired. (c) The red bag is mine. (d) They are students.",
+        "Which conjunction commonly expresses contrast? (a) because (b) although (c) since (d) when",
+        "Which is an independent clause? (a) Because I was hungry. (b) Although she was tired. (c) I finished my assignment. (d) When class ended."
+      ], "kunci": ["B", "B", "C — I finished my assignment."] },
+
+      { "tipe": "h", "teks": "4. Integrated Grammar" },
+      { "tipe": "h", "teks": "4.1 Grammar in Context" },
+      { "tipe": "p", "teks": "Read the paragraph and notice how words, phrases, and clauses work together:" },
+      { "tipe": "catatan", "judul": "Read & notice", "teks": "Sarah is a hardworking student who always studies carefully. She enjoys reading interesting books in the library because she wants to improve her English. Although learning a new language can be challenging, she remains motivated." },
+
+      { "tipe": "h", "teks": "4.2 Guided Analysis" },
+      { "tipe": "tabel", "kepala": ["Expression", "Category / Function"], "baris": [
+        ["Sarah", "Proper noun"],
+        ["hardworking", "Adjective"],
+        ["always", "Adverb of frequency"],
+        ["studies", "Verb"],
+        ["interesting books", "Noun phrase"],
+        ["in the library", "Prepositional phrase"],
+        ["who always studies carefully", "Adjective clause"],
+        ["because she wants to improve her English", "Adverb clause of reason"],
+        ["Although learning a new language can be challenging", "Adverb clause of contrast"]
+      ] },
+
+      { "tipe": "h", "teks": "4.3 Independent Writing Task" },
+      { "tipe": "p", "teks": "Write a paragraph of 100–150 words about one topic: My Daily Routine, The Importance of Learning English, My Future Career, My Favorite Hobby, or My Educational Experience." },
+      { "tipe": "daftar", "item": [
+        "Include at least five nouns, three pronouns, five verbs, three adjectives, and three adverbs.",
+        "Use at least three different phrase types.",
+        "Include at least two different types of dependent clauses.",
+        "Underline or highlight the grammatical structures you identify."
+      ] },
+
+      { "tipe": "h", "teks": "4.4 Pair or Group Speaking Task" },
+      { "tipe": "p", "teks": "Work in groups of three or four. Choose an everyday topic and create a short dialogue. Include a variety of word classes, at least three phrase types, and at least two dependent clauses. Present the dialogue to the class." }
+    ]
+  }
+]
