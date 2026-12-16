@@ -1,7 +1,7 @@
 // ===== PronounTalk: login -> biodata -> dashboard (tes, skor, modul, pasangan, teman, chat) =====
 // Data akun, hasil, pertemanan, dan pesan disimpan di Google Sheet lewat Apps Script.
 
-const API = 'https://script.google.com/macros/s/AKfycbxxdLB8h8wTEuRuwPoPSG1tczdICQznYjTEThFA_U6pU2jAtLvBLKzG-cxg4vBhsJ_gWg/exec';
+const API = 'https://script.google.com/macros/s/AKfycby_ZNOZxqYfzkfvZ_PDlOESwz2o0ORjcqQzWGeQ02WsIE9PrBUM4zvBlgtT2uVBKbQ1/exec';
 
 // ----- Teks antarmuka (Indonesia & English) -----
 const S = {
